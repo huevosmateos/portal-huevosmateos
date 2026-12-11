@@ -378,6 +378,15 @@ main.tienda{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:co
   .hab-lista .card-inqty .cqty-val{min-width:18px;font-size:13px}
   .hab-lista .card-addbtn{padding:0 8px;font-size:12px;min-height:32px}
 }
+/* Lista de habituales (admin): - cantidad + ; botones un 20 % mas grandes y cantidad editable con decimales */
+.hab-lista .hab-qty .cqty-btn{width:29px;height:34px;font-size:18px}
+.hab-lista .hab-cant{width:54px;padding:4px 2px;border:1px solid #c9c9dc;border-radius:6px;font-family:inherit;font-size:14px;font-weight:700;text-align:center;color:var(--txt);background:#fff}
+.hab-lista .hab-cant:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(245,179,1,.35)}
+.hab-lista .hab-qty.incart .hab-cant{border-color:#1a7f37;color:#1a7f37;background:#fff}
+@media(max-width:600px){
+  .hab-lista .hab-qty .cqty-btn{width:26px;height:36px;font-size:17px}
+  .hab-lista .hab-cant{width:46px;font-size:14px}
+}
 @media(max-width:600px){.cart-panel{width:100vw}.cart-fab{top:auto;bottom:18px;right:18px}
   .card-buy{padding:7px 8px}
   .card-buyrow{gap:6px}
@@ -1018,12 +1027,11 @@ function filaHabitual(p){
       '<div class=\'pre-info\' id=\'pi-'+p.codigo+'\'>'+_infoPrecioAdmin(p)+'</div>'+
     '</td>'+
     '<td class=\'c-buy\'><div class=\'card-buyrow\'>'+
-      '<div class=\'card-inqty\'>'+
-        '<button class=\'cqty-btn\' onclick=\'_qstep("'+p.codigo+'",-1)\' aria-label=\'Quitar uno\'>&minus;</button>'+
-        '<span class=\'cqty-val\' id=\'qv-'+p.codigo+'\'>1</span>'+
-        '<button class=\'cqty-btn\' onclick=\'_qstep("'+p.codigo+'",1)\' aria-label=\'Sumar uno\'>+</button>'+
+      '<div class=\'card-inqty hab-qty\' id=\'hqb-'+p.codigo+'\'>'+
+        '<button class=\'cqty-btn\' onclick=\'_hstep("'+p.codigo+'",-1)\' aria-label=\'Quitar una caja\'>&minus;</button>'+
+        '<input class=\'hab-cant\' id=\'hq-'+p.codigo+'\' type=\'text\' inputmode=\'decimal\' autocomplete=\'off\' value=\'0\' onfocus=\'this.select()\' onchange=\'_hset("'+p.codigo+'",this)\' onkeydown=\'if(event.key==="Enter")this.blur()\'>'+
+        '<button class=\'cqty-btn\' onclick=\'_hstep("'+p.codigo+'",1)\' aria-label=\'Sumar una caja\'>+</button>'+
       '</div>'+
-      '<button class=\'card-addbtn\' id=\'addbtn-'+p.codigo+'\' onclick=\'_cadd("'+p.codigo+'")\'>Añadir</button>'+
     '</div></td>'+
     '<td class=\'c-hist-movil\'>'+(c.fecha?'\u00dalt. alb. <b>'+esc(_fmtFecha(c.fecha).replace(/\/(\d\d)(\d\d)$/,'/$2'))+'</b>'+
         (c.uds!=null?' &middot; <b>'+esc(_fmtNum(c.uds))+'</b> ud.':'')+
@@ -1032,6 +1040,39 @@ function filaHabitual(p){
     '<td class=\'c-num c-hist\'>'+(c.uds!=null?esc(_fmtNum(c.uds)):'')+'</td>'+
     '<td class=\'c-num c-hist\'>'+(c.precio!=null?esc(_fmt2(c.precio))+' &euro;':'')+'</td>'+
     '</tr>';
+}
+// === CANTIDAD EN LA LISTA DE HABITUALES (solo modo admin) ===
+// Sin boton Añadir: el + suma una caja al carrito y el - la quita. En la casilla se puede escribir
+// cualquier cantidad de cajas con decimales (0,1 · 10,5...). Aqui no se aplican las reglas de fraccion
+// de los clientes: siempre va como cajas (modo caja), redondeado a 2 decimales.
+function _r2(n){ return Math.round((Number(n)||0)*100)/100; }
+function _hcant(cod){ var it=_carrito[cod]; return (it && (it.modo||'caja')==='caja') ? it.qty : 0; }
+function _hponer(cod,n){
+  var p=PRODUCTOS.find(function(x){return x.codigo===cod;}); if(!p) return;
+  n=_r2(n); if(n>999) n=999;
+  if(n<=0) delete _carrito[cod];
+  else if(_carrito[cod]) _carrito[cod].qty=n;
+  else _carrito[cod]={p:p,qty:n,modo:'caja'};
+  _modoSel[cod]='caja';
+  _csave(); _cbadge(); _cardSync(cod); _hsync(cod,true);
+  if(document.getElementById('cart-panel').classList.contains('abierto')) _renderCarrito();
+}
+function _hstep(cod,d){ var n=_hcant(cod)+d; if(n<0) n=0; _hponer(cod,n); }
+function _hset(cod,inp){
+  var t=String(inp.value||'').trim().replace(',','.');
+  if(t==='') t='0';
+  var v=parseFloat(t);
+  if(!/^\d*\.?\d*$/.test(t) || isNaN(v) || v<0){
+    alert('Cantidad no v\u00e1lida. Escribe las cajas, por ejemplo: 1 \u00b7 0,5 \u00b7 10,5');
+    _hsync(cod,true); return;
+  }
+  _hponer(cod,v);
+}
+function _hsync(cod,forzar){
+  var inp=document.getElementById('hq-'+cod); if(!inp) return;
+  var n=_hcant(cod);
+  if(forzar || document.activeElement!==inp) inp.value=_fmtNum(_r2(n));
+  var b=document.getElementById('hqb-'+cod); if(b) b.classList.toggle('incart',n>0);
 }
 // === PRECIO EDITABLE (solo modo admin) ===
 // Se guarda por cliente durante la sesion del navegador y se borra al confirmar el pedido.
@@ -1559,7 +1600,8 @@ function _qstep(cod,d){
 function _cbadge(){
   var n=Object.values(_carrito).reduce(function(s,i){return s+i.qty;},0);
   var b=document.getElementById('cart-badge');if(!b)return;
-  b.textContent=n;
+  n=Math.round(n*100)/100;
+  b.textContent=_fmtNum(n);
   n>0?b.classList.remove('oculto'):b.classList.add('oculto');
 }
 /* Sincroniza la tarjeta con el carrito: boton verde "Añadido" + selector mostrando el total añadido,
@@ -1587,6 +1629,7 @@ function _cardSync(cod){
   if(env)env.classList.toggle('en-carrito',!!_carrito[cod]);
   if(frac)frac.classList.toggle('en-carrito',!!_carrito[cod+'#F']);
   if(typeof _promoSync==='function') _promoSync(cod);
+  if(typeof _hsync==='function') _hsync(cod);
 }
 /* Cambia el modo de compra (caja/fraccion) seleccionado en una tarjeta */
 function _setModo(cod,modo){
@@ -1605,6 +1648,7 @@ function _setModo(cod,modo){
 }
 function _cardSyncAll(){
   document.querySelectorAll('[id^="addbtn-"]').forEach(function(b){_cardSync(b.id.slice(7));});
+  document.querySelectorAll('[id^="hq-"]').forEach(function(i){_hsync(i.id.slice(3));});
   if(typeof _promoSync==='function') _promoSync();
 }
 function _cadd(cod){
@@ -1622,8 +1666,9 @@ function _cchg(key,d){
   if(!_carrito[key])return;
   var p=_carrito[key].p; var modo=_carrito[key].modo||'caja';
   var piso=(modo==='fraccion')?(p.fr_min||1):1;
-  _carrito[key].qty+=d*piso;
-  if(_carrito[key].qty<piso)delete _carrito[key];
+  var adm=!!_adminCli && modo!=='fraccion';
+  _carrito[key].qty = adm ? Math.round((_carrito[key].qty+d)*100)/100 : _carrito[key].qty+d*piso;
+  if(adm ? _carrito[key].qty<=0 : _carrito[key].qty<piso) delete _carrito[key];
   _csave();_cbadge();_renderCarrito();_cardSync(p.codigo);
 }
 
@@ -1763,7 +1808,7 @@ function _renderCarrito(){
     html+='<div class="cart-item">'+img+
       '<div class="cart-item-info"><strong>'+esc(p.nombre)+'</strong><span>'+envaseTxt+'</span></div>'+
       '<div class="cart-item-ctrl"><span class="cart-item-precio">'+estim+sub.toFixed(2).replace('.',',')+'&nbsp;€</span>'+
-      '<div class="cqty-ctrl"><button class="cqty-btn" onclick="_cchg(\''+key+'\',-1)">&minus;</button><span class="cqty-val">'+item.qty+'</span><button class="cqty-btn" onclick="_cchg(\''+key+'\',1)">+</button></div>'+
+      '<div class="cqty-ctrl"><button class="cqty-btn" onclick="_cchg(\''+key+'\',-1)">&minus;</button><span class="cqty-val">'+_fmtNum(item.qty)+'</span><button class="cqty-btn" onclick="_cchg(\''+key+'\',1)">+</button></div>'+
       '<span style="font-size:11px;color:#6b6b78">'+detalle+'</span></div></div>';
     // Regalo de la promocion justo debajo del producto que lo genera (se añade solo, a 0,00)
     (_reg.anclas[key]||[]).forEach(function(g){ html+=_htmlRegalo(g); });
