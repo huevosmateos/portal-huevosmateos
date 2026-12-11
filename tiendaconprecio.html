@@ -352,7 +352,7 @@ main.tienda{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:co
 @media(max-width:600px){
   .hab-lista-wrap{overflow-x:visible}
   .hab-lista,.hab-lista thead,.hab-lista tbody{display:block;width:100%}
-  .hab-lista tr{display:grid;grid-template-columns:minmax(0,1fr) 96px 134px;column-gap:6px;align-items:center;padding:6px 6px}
+  .hab-lista tr{display:grid;grid-template-columns:minmax(0,1fr) 96px 148px;column-gap:6px;align-items:center;padding:6px 6px}
   .hab-lista thead tr{padding:0 6px;background:var(--azul)}
   .hab-lista td,.hab-lista th{display:block;padding:0;border:0!important;background:transparent!important}
   .hab-lista tbody tr{border-top:1px solid var(--linea)}
@@ -380,12 +380,38 @@ main.tienda{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:co
 }
 /* Lista de habituales (admin): - cantidad + ; botones un 20 % mas grandes y cantidad editable con decimales */
 .hab-lista .hab-qty .cqty-btn{width:29px;height:34px;font-size:18px}
-.hab-lista .hab-cant{width:54px;padding:4px 2px;border:1px solid #c9c9dc;border-radius:6px;font-family:inherit;font-size:14px;font-weight:700;text-align:center;color:var(--txt);background:#fff}
+.hab-lista .hab-qty{flex:0 0 auto}
+.hab-lista .c-foto{width:62px}
+.hab-lista th.c-fech{cursor:pointer;user-select:none;white-space:nowrap}
+.hab-lista th.c-fech:hover{background:var(--azul2)}
+.hab-lista .hab-img{display:block;width:46px;height:46px;border-radius:7px;border:1px solid var(--linea);background:var(--bg);overflow:hidden;cursor:zoom-in}
+.hab-lista .hab-img.vacia{cursor:default}
+.hab-lista .hab-img img{display:block;width:100%;height:100%;object-fit:cover}
+.hab-lista .hab-cant{width:60px;padding:4px 2px;border:1px solid #c9c9dc;border-radius:6px;font-family:inherit;font-size:14px;font-weight:700;text-align:center;color:var(--txt);background:#fff}
 .hab-lista .hab-cant:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px rgba(245,179,1,.35)}
 .hab-lista .hab-qty.incart .hab-cant{border-color:#1a7f37;color:#1a7f37;background:#fff}
+/* Linea con cantidad: toda la fila verde claro y el cuadro de cantidad un verde algo mas oscuro */
+.hab-lista tbody tr.con-cant,
+.hab-lista tbody tr.con-cant td:not(.c-hist-movil){background:#effaf2!important}
+.hab-lista .hab-qty.incart{background:#d6f1df!important;border-color:#1a7f37}
 @media(max-width:600px){
   .hab-lista .hab-qty .cqty-btn{width:26px;height:36px;font-size:17px}
-  .hab-lista .hab-cant{width:46px;font-size:14px}
+  .hab-lista .hab-cant{width:51px;font-size:14px}
+  /* movil: la columna del articulo es estrecha; la miniatura va encima del nombre para no partirlo */
+  .hab-lista tr{grid-template-columns:40px minmax(0,1fr) 78px 140px;column-gap:5px}
+  .hab-lista .c-foto{width:auto;grid-column:1;grid-row:1 / span 2;align-self:start}
+  .hab-lista .hab-img{width:40px;height:40px}
+  .hab-lista .c-art{grid-column:2}
+  .hab-lista .c-pre{grid-column:3}
+  .hab-lista .c-buy{grid-column:4}
+  .hab-lista td.c-hist-movil{grid-column:3 / span 2}
+  .hab-lista .pre-edit input{width:64px}
+  /* cabecera: FOTO | ARTICULO | PRECIO | FECHA  CANTIDAD */
+  .hab-lista thead th{grid-row:1}
+  .hab-lista th.c-arth{grid-column:2}
+  .hab-lista th.c-preh{grid-column:3}
+  .hab-lista th.c-buyh{grid-column:4;justify-self:end}
+  .hab-lista th.c-hist.c-fech{display:block!important;grid-column:4;justify-self:start}
 }
 @media(max-width:600px){.cart-panel{width:100vw}.cart-fab{top:auto;bottom:18px;right:18px}
   .card-buy{padding:7px 8px}
@@ -956,16 +982,8 @@ function getPrecioTarifa(p){
 }
 // Extrae la palabra de unidad legible del texto de formato por defecto (ej. "Cajas de 20 docenas" -> "docenas")
 // cogiendo lo que aparece despues del ultimo numero. Si no se puede extraer, usa la unidad monetaria como respaldo.
-// Si el formato es "Cajas de 12 latas de 950 gr" la fraccion es el envase (latas), no la medida (gr):
-// se usa la palabra que va detras del primer numero, en singular si la cantidad es 1.
-function unidadFraccionTexto(p,cant){
+function unidadFraccionTexto(p){
   var texto=p.envase||'';
-  var e=texto.match(/^\s*\S+\s+de\s+\d+(?:[.,]\d+)?\s+([A-Za-z\u00c0-\u00ff]+)\.?\s+de\s+\d/i);
-  if(e){
-    var env=e[1];
-    if(Number(cant)===1 && /([ao]|te)s$/i.test(env)) env=env.slice(0,-1);
-    return env;
-  }
   var m=texto.match(/(\d+)\s*([^\d]*)$/);
   if(m&&m[2]){
     var palabra=m[2].trim().replace(/\.$/,'');
@@ -1017,6 +1035,18 @@ function _codigosHabituales(){
   return (_clienteCod&&HABITUALES[_clienteCod])?HABITUALES[_clienteCod]:[];
 }
 function _hayHabituales(){ return !!(_clienteCod && _codigosHabituales().length); }
+// Orden de la lista de habituales (admin): 'cod' (por defecto), 'fdesc' (mas reciente arriba), 'fasc'
+var _habOrden='cod';
+function _ordenFecha(){
+  _habOrden = (_habOrden==='fdesc') ? 'fasc' : 'fdesc';
+  pintar(); initMobile();
+}
+// Miniatura del articulo en la lista de habituales (al pulsarla se abre la foto grande)
+function _miniHab(p){
+  var imgs=p.imgs||[];
+  if(!imgs.length) return '<span class=\'hab-img vacia\'></span>';
+  return '<span class=\'hab-img\' data-codigo=\''+p.codigo+'\'><img src=\''+imgs[0]+'\' alt=\'\' loading=\'lazy\' onerror=\'this.remove()\'></span>';
+}
 // Fila de la lista de habituales (modo admin). Usa los mismos ids que la tarjeta (qv-, addbtn-)
 // para que el selector de cantidad y el boton Añadir funcionen igual.
 function filaHabitual(p){
@@ -1025,8 +1055,10 @@ function filaHabitual(p){
   var manual=_precioAdminDe(p,'caja');
   var promos=_promosDe(p.codigo);
   return '<tr>'+
+    '<td class=\'c-foto\'>'+_miniHab(p)+'</td>'+
     '<td class=\'c-cod\'>'+esc(p.codigo)+'</td>'+
-    '<td class=\'c-art\'><b><span class=\'cod-movil\'>'+esc(p.codigo)+' </span>'+esc(p.nombre)+'</b>'+(p.envase?'<small>'+esc(p.envase)+'</small>':'')+
+    '<td class=\'c-art\'>'+
+      '<b><span class=\'cod-movil\'>'+esc(p.codigo)+' </span>'+esc(p.nombre)+'</b>'+(p.envase?'<small>'+esc(p.envase)+'</small>':'')+
       (promos.length?'<span class=\'promo-mini\'>&#127991; PROMO '+esc(promos.map(function(x){return _textoCondicion(x,p,false);}).join(' \u00b7 '))+'</span>':'')+'</td>'+
     '<td class=\'c-pre\'>'+
       '<div class=\'pre-edit\'><input type=\'text\' inputmode=\'decimal\' id=\'pa-'+p.codigo+'\' class=\''+(manual!=null?'cambiado':'')+'\' value=\''+_fmt2(manual!=null?manual:normal)+'\' onchange=\'_cambiarPrecioAdmin("'+p.codigo+'",this)\' onfocus=\'this.select()\'>'+
@@ -1081,6 +1113,7 @@ function _hsync(cod,forzar){
   var n=_hcant(cod);
   if(forzar || document.activeElement!==inp) inp.value=_fmtNum(_r2(n));
   var b=document.getElementById('hqb-'+cod); if(b) b.classList.toggle('incart',n>0);
+  var tr=inp.closest('tr'); if(tr) tr.classList.toggle('con-cant',n>0);   // linea con cantidad: toda en verde claro
 }
 // === PRECIO EDITABLE (solo modo admin) ===
 // Se guarda por cliente durante la sesion del navegador y se borra al confirmar el pedido.
@@ -1189,7 +1222,7 @@ function tarjeta(p){
         '<button class=\'card-addbtn\' id=\'addbtn-'+p.codigo+'\' onclick=\'_cadd("'+p.codigo+'")\'>Añadir</button>'+
       '</div>'+
       (p.envase?'<div class=\'card-buy-envase modo-linea seleccionado\' id=\'env-'+p.codigo+'\' onclick=\'_setModo("'+p.codigo+'","caja")\'>'+esc(p.envase)+'</div>':'')+
-      (p.fr_uds>1?'<div class=\'card-buy-fraccion modo-linea\' id=\'frac-'+p.codigo+'\' onclick=\'_setModo("'+p.codigo+'","fraccion")\'>Fracci\u00f3n: '+esc(p.fr_min)+' '+esc(unidadFraccionTexto(p,p.fr_min))+'</div>':'')+
+      (p.fr_uds>1?'<div class=\'card-buy-fraccion modo-linea\' id=\'frac-'+p.codigo+'\' onclick=\'_setModo("'+p.codigo+'","fraccion")\'>Fracci\u00f3n: '+esc(p.fr_min)+' '+esc(unidadFraccionTexto(p))+'</div>':'')+
     '</div>'+
     '</div></article>';
 }
@@ -1317,12 +1350,22 @@ function pintar(){
     var lh=PRODUCTOS.filter(function(p){return codigos.indexOf(p.codigo)>=0;});
     if(!lh.length){cont.innerHTML='<p class=\'vacio\'>No hay productos habituales en el catalogo actual.</p>';cont.scrollTop=0;return;}
     if(_adminCli){
-      // Modo admin: lista ordenada por codigo de articulo, con el ultimo albaran
+      // Modo admin: por defecto ordenada por codigo; pulsando FECHA, por fecha de la ultima compra
       lh.sort(function(a,b){return String(a.codigo).localeCompare(String(b.codigo));});
+      if(_habOrden!=='cod'){
+        lh.sort(function(a,b){
+          var fa=(CONSUMO[a.codigo]||{}).fecha||'', fb=(CONSUMO[b.codigo]||{}).fecha||'';
+          if(!fa!==!fb) return fa?-1:1;                      // sin fecha, siempre al final
+          if(fa===fb) return String(a.codigo).localeCompare(String(b.codigo));
+          return _habOrden==='fdesc' ? (fa<fb?1:-1) : (fa<fb?-1:1);
+        });
+      }
+      var flecha=_habOrden==='fdesc'?' &#9660;':(_habOrden==='fasc'?' &#9650;':' &#8661;');
+      var thFecha='<th class=\'c-hist c-fech\' onclick=\'_ordenFecha()\' title=\'Ordenar por fecha de la \u00faltima compra\'>Fecha'+flecha+'</th>';
       cont.innerHTML='<h2 class=\'fam-tit\'>Productos habituales <small>('+lh.length+')</small></h2>'+
         '<div class=\'hab-lista-wrap\'><table class=\'hab-lista\'><thead><tr>'+
-        '<th class=\'c-cod\'>C\u00f3digo</th><th>Art\u00edculo</th><th>Precio</th><th>Cantidad</th>'+
-        '<th class=\'c-hist\'>Fecha \u00falt. alb.</th><th class=\'c-hist\' style=\'text-align:right\'>Unid. \u00falt.</th><th class=\'c-hist\' style=\'text-align:right\'>\u00dalt. precio</th>'+
+        '<th class=\'c-foto\'>Foto</th><th class=\'c-cod\'>C\u00f3digo</th><th class=\'c-arth\'>Art\u00edculo</th><th class=\'c-preh\'>Precio</th><th class=\'c-buyh\'>Cantidad</th>'+
+        thFecha+'<th class=\'c-hist\' style=\'text-align:right\'>Unid. \u00falt.</th><th class=\'c-hist\' style=\'text-align:right\'>\u00dalt. precio</th>'+
         '</tr></thead><tbody>'+lh.map(filaHabitual).join('')+'</tbody></table></div>';
       cont.scrollTop=0; return;
     }
@@ -1381,7 +1424,7 @@ function lbShow(){document.getElementById('lb-img').src=LB[LBi]||'';var c=docume
 function abrirLB(cod){LB=IMG[cod]||[];if(!LB.length)return;LBi=0;lbShow();var l=document.getElementById('lb');l.classList.toggle('una',LB.length<2);l.classList.add('on');}
 function cerrarLB(){document.getElementById('lb').classList.remove('on');}
 document.getElementById('catalogo').addEventListener('click',function(e){
-  var ci=e.target.closest('.card-img'); if(!ci)return;
+  var ci=e.target.closest('.card-img, .hab-img'); if(!ci)return;
   var cod=ci.getAttribute('data-codigo'); if(cod)abrirLB(cod);
 });
 document.querySelector('.lb-x').addEventListener('click',cerrarLB);
@@ -1812,7 +1855,7 @@ function _renderCarrito(){
     var _pm=_precioAdminDe(p,modo);
     var _pa=_pm!=null?null:_promoAplicada(p,modo);
     var detalle=_pm!=null ? ('<span class="cart-promo" style="color:#8a5a00">PRECIO MANUAL '+pr.toFixed(2).replace('.',',')+'€/'+esc(p.unidad)+'</span>') : _pa ? ('<span class="cart-promo">PROMO '+pr.toFixed(2).replace('.',',')+'€/'+esc(p.unidad)+'</span>') : (pr.toFixed(2).replace('.',',')+'€/'+esc(p.unidad));
-    var envaseTxt=(modo==='fraccion')?('Fracci\u00f3n: '+item.qty+' '+esc(unidadFraccionTexto(p,item.qty))):esc(p.envase||'');
+    var envaseTxt=(modo==='fraccion')?('Fracci\u00f3n: '+item.qty+' '+esc(unidadFraccionTexto(p))):esc(p.envase||'');
     html+='<div class="cart-item">'+img+
       '<div class="cart-item-info"><strong>'+esc(p.nombre)+'</strong><span>'+envaseTxt+'</span></div>'+
       '<div class="cart-item-ctrl"><span class="cart-item-precio">'+estim+sub.toFixed(2).replace('.',',')+'&nbsp;€</span>'+
@@ -1864,7 +1907,7 @@ async function enviarPedido(){
     lineas.push({
       codigo: p.codigo,
       nombre: p.nombre,
-      envase: modo==='fraccion' ? ('Fracción: '+item.qty+' '+unidadFraccionTexto(p,item.qty)) : (p.envase||''),
+      envase: modo==='fraccion' ? ('Fracción: '+item.qty+' '+unidadFraccionTexto(p)) : (p.envase||''),
       cajas: item.qty,
       uds_caja: modo==='fraccion' ? 0 : (p.upc||0),
       peso_medio: modo==='fraccion' ? 0 : (p.peso||0),
