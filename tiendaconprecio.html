@@ -956,8 +956,16 @@ function getPrecioTarifa(p){
 }
 // Extrae la palabra de unidad legible del texto de formato por defecto (ej. "Cajas de 20 docenas" -> "docenas")
 // cogiendo lo que aparece despues del ultimo numero. Si no se puede extraer, usa la unidad monetaria como respaldo.
-function unidadFraccionTexto(p){
+// Si el formato es "Cajas de 12 latas de 950 gr" la fraccion es el envase (latas), no la medida (gr):
+// se usa la palabra que va detras del primer numero, en singular si la cantidad es 1.
+function unidadFraccionTexto(p,cant){
   var texto=p.envase||'';
+  var e=texto.match(/^\s*\S+\s+de\s+\d+(?:[.,]\d+)?\s+([A-Za-z\u00c0-\u00ff]+)\.?\s+de\s+\d/i);
+  if(e){
+    var env=e[1];
+    if(Number(cant)===1 && /([ao]|te)s$/i.test(env)) env=env.slice(0,-1);
+    return env;
+  }
   var m=texto.match(/(\d+)\s*([^\d]*)$/);
   if(m&&m[2]){
     var palabra=m[2].trim().replace(/\.$/,'');
@@ -1181,7 +1189,7 @@ function tarjeta(p){
         '<button class=\'card-addbtn\' id=\'addbtn-'+p.codigo+'\' onclick=\'_cadd("'+p.codigo+'")\'>Añadir</button>'+
       '</div>'+
       (p.envase?'<div class=\'card-buy-envase modo-linea seleccionado\' id=\'env-'+p.codigo+'\' onclick=\'_setModo("'+p.codigo+'","caja")\'>'+esc(p.envase)+'</div>':'')+
-      (p.fr_uds>1?'<div class=\'card-buy-fraccion modo-linea\' id=\'frac-'+p.codigo+'\' onclick=\'_setModo("'+p.codigo+'","fraccion")\'>Fracci\u00f3n: '+esc(p.fr_min)+' '+esc(unidadFraccionTexto(p))+'</div>':'')+
+      (p.fr_uds>1?'<div class=\'card-buy-fraccion modo-linea\' id=\'frac-'+p.codigo+'\' onclick=\'_setModo("'+p.codigo+'","fraccion")\'>Fracci\u00f3n: '+esc(p.fr_min)+' '+esc(unidadFraccionTexto(p,p.fr_min))+'</div>':'')+
     '</div>'+
     '</div></article>';
 }
@@ -1804,7 +1812,7 @@ function _renderCarrito(){
     var _pm=_precioAdminDe(p,modo);
     var _pa=_pm!=null?null:_promoAplicada(p,modo);
     var detalle=_pm!=null ? ('<span class="cart-promo" style="color:#8a5a00">PRECIO MANUAL '+pr.toFixed(2).replace('.',',')+'€/'+esc(p.unidad)+'</span>') : _pa ? ('<span class="cart-promo">PROMO '+pr.toFixed(2).replace('.',',')+'€/'+esc(p.unidad)+'</span>') : (pr.toFixed(2).replace('.',',')+'€/'+esc(p.unidad));
-    var envaseTxt=(modo==='fraccion')?('Fracci\u00f3n: '+item.qty+' '+esc(unidadFraccionTexto(p))):esc(p.envase||'');
+    var envaseTxt=(modo==='fraccion')?('Fracci\u00f3n: '+item.qty+' '+esc(unidadFraccionTexto(p,item.qty))):esc(p.envase||'');
     html+='<div class="cart-item">'+img+
       '<div class="cart-item-info"><strong>'+esc(p.nombre)+'</strong><span>'+envaseTxt+'</span></div>'+
       '<div class="cart-item-ctrl"><span class="cart-item-precio">'+estim+sub.toFixed(2).replace('.',',')+'&nbsp;€</span>'+
@@ -1856,7 +1864,7 @@ async function enviarPedido(){
     lineas.push({
       codigo: p.codigo,
       nombre: p.nombre,
-      envase: modo==='fraccion' ? ('Fracción: '+item.qty+' '+unidadFraccionTexto(p)) : (p.envase||''),
+      envase: modo==='fraccion' ? ('Fracción: '+item.qty+' '+unidadFraccionTexto(p,item.qty)) : (p.envase||''),
       cajas: item.qty,
       uds_caja: modo==='fraccion' ? 0 : (p.upc||0),
       peso_medio: modo==='fraccion' ? 0 : (p.peso||0),
