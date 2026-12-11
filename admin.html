@@ -72,6 +72,7 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:40px 20px}
 .res-nom{font-weight:700;font-size:14px;line-height:1.3}
 .res-fis{font-size:12.5px;color:var(--gris);line-height:1.3}
 .res-pob{font-size:12.5px;color:var(--gris);text-align:right;white-space:nowrap}
+.res-tel{display:block;font-size:12.5px;color:var(--azul);font-weight:700}
 .vacio{padding:18px;color:var(--gris);font-size:14px;background:#fff}
 mark{background:#fff1c2;color:inherit;padding:0 1px;border-radius:2px}
 
@@ -159,7 +160,7 @@ mark{background:#fff1c2;color:inherit;padding:0 1px;border-radius:2px}
     <div class="panel-head">
       <div>
         <h1>Pedidos en nombre de cliente</h1>
-        <p>Busca el cliente por nombre comercial, razón social o código.</p>
+        <p>Busca el cliente por nombre comercial, razón social, código, población o teléfono.</p>
       </div>
     </div>
 
@@ -176,7 +177,7 @@ mark{background:#fff1c2;color:inherit;padding:0 1px;border-radius:2px}
     <div class="tarjeta" id="bloque-buscador">
       <div class="buscador-wrap">
         <span class="lupa">&#128269;</span>
-        <input type="search" id="q-cli" placeholder="Escribe nombre comercial, razón social o código..." autocomplete="off" disabled>
+        <input type="search" id="q-cli" placeholder="Nombre, razón social, código, población o teléfono..." autocomplete="off" disabled>
       </div>
       <p class="info-busq" id="info-busq">Cargando clientes...</p>
       <div class="resultados" id="resultados"></div>
@@ -212,6 +213,14 @@ function emailReal(e){
   if(/^NONE_/i.test(e)) return '';
   var m = /^DUPLICADO_[^_]+_(.+)$/i.exec(e);
   return m ? m[1] : e;
+}
+function soloCifras(t){ return (t==null?'':String(t)).replace(/\D/g,''); }
+// Devuelve el telefono del cliente que contiene las cifras buscadas (o '' si ninguno)
+function telCoincide(c, cifras){
+  if(!cifras || cifras.length < 3) return '';
+  var tels = [c.telefono, c.telefono2, c.telefono3];
+  for(var i=0;i<tels.length;i++){ if(soloCifras(tels[i]).indexOf(cifras) >= 0) return String(tels[i]); }
+  return '';
 }
 function telLink(t){
   if(!t) return '';
@@ -322,7 +331,9 @@ async function cargarClientes(){
     desde += lote;
   }
   CLIENTES = todos.map(function(c){
-    c._s = norm([c.codigo, c.nombre_comercial, c.nombre].join(' '));
+    // Telefonos solo con cifras, para buscar aunque se escriban con espacios, puntos o guiones
+    c._tels = [c.telefono, c.telefono2, c.telefono3].map(soloCifras).filter(Boolean);
+    c._s = norm([c.codigo, c.nombre_comercial, c.nombre, c.poblacion].join(' ')) + ' ' + c._tels.join(' ');
     return c;
   });
   inp.disabled = false;
@@ -354,8 +365,12 @@ function buscar(){
     return;
   }
 
-  // Todas las palabras deben aparecer (en nombre comercial, razon social o codigo)
+  // Si lo escrito es un numero (con espacios, puntos o guiones) se busca tambien en los telefonos
+  var esNumero = /^[\d\s.\-+()\/]+$/.test(q.trim());
+  var cifras = esNumero ? soloCifras(q) : '';
+  // Todas las palabras deben aparecer (en codigo, nombre comercial, razon social, poblacion o telefonos)
   var lista = CLIENTES.filter(function(c){
+    if(cifras && telCoincide(c, cifras)) return true;
     for(var i=0;i<tokens.length;i++){ if(c._s.indexOf(tokens[i]) < 0) return false; }
     return true;
   });
@@ -385,7 +400,9 @@ function buscar(){
       '<span class="res-cod">'+resaltar(c.codigo, tokens)+'</span>'+
       '<div><div class="res-nom">'+resaltar(principal, tokens)+'</div>'+
       (fiscal ? '<div class="res-fis">'+resaltar(fiscal, tokens)+'</div>' : '')+'</div>'+
-      '<span class="res-pob">'+esc(c.poblacion||'')+'</span>'+
+      '<span class="res-pob">'+resaltar(c.poblacion||'', tokens)+
+        (function(){ var t = telCoincide(c, cifras); return t ? '<span class="res-tel">&#128222; '+esc(t)+'</span>' : ''; })()+
+      '</span>'+
     '</div>';
   }).join('');
   cont.style.display = 'block';
