@@ -285,6 +285,11 @@ main.tienda{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:co
 .cart-servicio .fs-nota a{color:#1a7a4a;text-decoration:underline;cursor:pointer}
 .cart-servicio.cambiada{background:#fff7e0;border-color:#f5d27a;color:#8a5a00}
 .cart-servicio.cambiada input[type=date]{border-color:#f5d27a;color:#8a5a00}
+.cart-item.con-asa{grid-template-columns:22px 52px 1fr auto}
+.cart-mover{display:flex;align-items:center;justify-content:center;width:22px;height:44px;font-size:20px;line-height:1;color:#9a9ab0;cursor:grab;touch-action:none;user-select:none;border-radius:6px}
+.cart-mover:hover{background:#eef0ff;color:var(--azul)}
+.cart-grupo.arrastrando{background:#fff8e1;box-shadow:0 6px 20px rgba(13,1,144,.18);border-radius:8px;position:relative;z-index:2}
+.cart-grupo.arrastrando .cart-mover{cursor:grabbing;color:var(--azul)}
 .cart-btn-vaciar{width:100%;background:none;border:1px solid #e7e7ef;color:#6b6b78;padding:9px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;margin-top:8px}
 .card-addwrap{border-top:1px solid #e7e7ef}
 .card-addbtn{width:100%;background:#0d0190;color:#fff;border:none;padding:9px 0;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
@@ -382,8 +387,14 @@ main.tienda{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:co
 .hab-lista .hab-qty .cqty-btn{width:29px;height:34px;font-size:18px}
 .hab-lista .hab-qty{flex:0 0 auto}
 .hab-lista .c-foto{width:62px}
-.hab-lista th.c-fech{cursor:pointer;user-select:none;white-space:nowrap}
-.hab-lista th.c-fech:hover{background:var(--azul2)}
+.hab-lista th.c-ord{cursor:pointer;user-select:none;white-space:nowrap}
+.hab-lista th.c-ord:hover{background:var(--azul2)}
+.hab-lista .flecha-movil{display:none}
+@media(max-width:600px){
+  /* en el movil no hay columna Codigo: se ordena por codigo pulsando ARTICULO */
+  .hab-lista th.c-ord-movil{cursor:pointer;user-select:none;white-space:nowrap}
+  .hab-lista .flecha-movil{display:inline}
+}
 .hab-lista .hab-img{display:block;width:46px;height:46px;border-radius:7px;border:1px solid var(--linea);background:var(--bg);overflow:hidden;cursor:zoom-in}
 .hab-lista .hab-img.vacia{cursor:default}
 .hab-lista .hab-img img{display:block;width:100%;height:100%;object-fit:cover}
@@ -1035,11 +1046,22 @@ function _codigosHabituales(){
   return (_clienteCod&&HABITUALES[_clienteCod])?HABITUALES[_clienteCod]:[];
 }
 function _hayHabituales(){ return !!(_clienteCod && _codigosHabituales().length); }
-// Orden de la lista de habituales (admin): 'cod' (por defecto), 'fdesc' (mas reciente arriba), 'fasc'
+// Orden de la lista de habituales (admin):
+//   'cod'  codigo ascendente (por defecto)   'cdesc' codigo descendente
+//   'fdesc' fecha, mas reciente arriba       'fasc'  fecha, menos reciente arriba
 var _habOrden='cod';
 function _ordenFecha(){
   _habOrden = (_habOrden==='fdesc') ? 'fasc' : 'fdesc';
   pintar(); initMobile();
+}
+function _ordenCodigo(){
+  _habOrden = (_habOrden==='cod') ? 'cdesc' : 'cod';
+  pintar(); initMobile();
+}
+function _cmpCodigo(a,b){
+  var na=_codNum(a), nb=_codNum(b);
+  if(na!==null && nb!==null && na!==nb) return na-nb;
+  return String(a).localeCompare(String(b));
 }
 // Miniatura del articulo en la lista de habituales (al pulsarla se abre la foto grande)
 function _miniHab(p){
@@ -1350,21 +1372,24 @@ function pintar(){
     var lh=PRODUCTOS.filter(function(p){return codigos.indexOf(p.codigo)>=0;});
     if(!lh.length){cont.innerHTML='<p class=\'vacio\'>No hay productos habituales en el catalogo actual.</p>';cont.scrollTop=0;return;}
     if(_adminCli){
-      // Modo admin: por defecto ordenada por codigo; pulsando FECHA, por fecha de la ultima compra
-      lh.sort(function(a,b){return String(a.codigo).localeCompare(String(b.codigo));});
-      if(_habOrden!=='cod'){
+      // Modo admin: por defecto codigo ascendente; pulsando CODIGO o FECHA se cambia el orden
+      lh.sort(function(a,b){return _cmpCodigo(a.codigo,b.codigo);});
+      if(_habOrden==='cdesc') lh.reverse();
+      if(_habOrden==='fdesc' || _habOrden==='fasc'){
         lh.sort(function(a,b){
           var fa=(CONSUMO[a.codigo]||{}).fecha||'', fb=(CONSUMO[b.codigo]||{}).fecha||'';
           if(!fa!==!fb) return fa?-1:1;                      // sin fecha, siempre al final
-          if(fa===fb) return String(a.codigo).localeCompare(String(b.codigo));
+          if(fa===fb) return _cmpCodigo(a.codigo,b.codigo);
           return _habOrden==='fdesc' ? (fa<fb?1:-1) : (fa<fb?-1:1);
         });
       }
       var flecha=_habOrden==='fdesc'?' &#9660;':(_habOrden==='fasc'?' &#9650;':' &#8661;');
-      var thFecha='<th class=\'c-hist c-fech\' onclick=\'_ordenFecha()\' title=\'Ordenar por fecha de la \u00faltima compra\'>Fecha'+flecha+'</th>';
+      var thFecha='<th class=\'c-hist c-fech c-ord\' onclick=\'_ordenFecha()\' title=\'Ordenar por fecha de la \u00faltima compra\'>Fecha'+flecha+'</th>';
+      var flechaCod=_habOrden==='cod'?' &#9650;':(_habOrden==='cdesc'?' &#9660;':' &#8661;');
+      var tCod='title=\'Ordenar por c\u00f3digo de art\u00edculo\' onclick=\'_ordenCodigo()\'';
       cont.innerHTML='<h2 class=\'fam-tit\'>Productos habituales <small>('+lh.length+')</small></h2>'+
         '<div class=\'hab-lista-wrap\'><table class=\'hab-lista\'><thead><tr>'+
-        '<th class=\'c-foto\'>Foto</th><th class=\'c-cod\'>C\u00f3digo</th><th class=\'c-arth\'>Art\u00edculo</th><th class=\'c-preh\'>Precio</th><th class=\'c-buyh\'>Cantidad</th>'+
+        '<th class=\'c-foto\'>Foto</th><th class=\'c-cod c-ord\' '+tCod+'>C\u00f3digo'+flechaCod+'</th><th class=\'c-arth c-ord-movil\' '+tCod+'>Art\u00edculo<span class=\'flecha-movil\'>'+flechaCod+'</span></th><th class=\'c-preh\'>Precio</th><th class=\'c-buyh\'>Cantidad</th>'+
         thFecha+'<th class=\'c-hist\' style=\'text-align:right\'>Unid. \u00falt.</th><th class=\'c-hist\' style=\'text-align:right\'>\u00dalt. precio</th>'+
         '</tr></thead><tbody>'+lh.map(filaHabitual).join('')+'</tbody></table></div>';
       cont.scrollTop=0; return;
@@ -1580,10 +1605,10 @@ function _regalosPorLinea(keys){
   });
   return {anclas:anclas, sueltos:sueltos};
 }
-function _htmlRegalo(g){
+function _htmlRegalo(g,conAsa){
   var gp=g.p;
-  var gimg=(gp&&gp.imgs&&gp.imgs.length)?'<img class="cart-item-img" src="'+gp.imgs[0]+'" alt="" onerror="this.style.display=\'none\'">':'<div class="cart-item-img"></div>';
-  return '<div class="cart-item cart-regalo">'+gimg+
+  var gimg=(gp&&gp.imgs&&gp.imgs.length)?'<img class="cart-item-img" src="'+gp.imgs[0]+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<div class="cart-item-img"></div>';
+  return '<div class="cart-item cart-regalo'+(conAsa?' con-asa':'')+'">'+(conAsa?'<span class="cart-mover-vacio"></span>':'')+gimg+
     '<div class="cart-item-info"><strong>&#127873; REGALO &middot; '+esc(gp?gp.nombre:('Art\u00edculo '+g.codNum))+'</strong><span>'+_fmtNum(g.cajas)+' caja'+(g.cajas==1?'':'s')+(gp&&gp.envase?' &middot; '+esc(gp.envase):'')+'</span><span style="display:block">'+esc(g.promos.join(', '))+'</span></div>'+
     '<div class="cart-item-ctrl"><span class="cart-item-precio">0,00&nbsp;€</span></div></div>';
 }
@@ -1622,12 +1647,43 @@ function _subtotal(p,qty,modo){
 }
 function _esEstimado(p){return p.upc===0 && p.peso>0;}
 
+/* ===== ORDEN DE LAS LINEAS DEL CARRITO =====
+   Por defecto por codigo de articulo ascendente (la caja antes que la fraccion).
+   En modo admin se pueden arrastrar las lineas (asa de la izquierda) para ponerlas en otro orden;
+   ese orden se guarda y es el que se graba en el pedido. Un articulo nuevo entra en su sitio por codigo. */
+var _ordenCarrito=null;   // null = orden por codigo; array de claves = orden puesto a mano
+function _cmpClaves(a,b){
+  var c=_cmpCodigo(_carrito[a].p.codigo,_carrito[b].p.codigo);
+  return c || ((/#F$/.test(a)?1:0)-(/#F$/.test(b)?1:0));
+}
+function _keysOrdenadas(){
+  var porCodigo=Object.keys(_carrito).sort(_cmpClaves);
+  if(!_ordenCarrito) return porCodigo;
+  var res=_ordenCarrito.filter(function(k){return !!_carrito[k];});
+  porCodigo.forEach(function(k){
+    if(res.indexOf(k)>=0) return;
+    var i=0; while(i<res.length && _cmpClaves(res[i],k)<=0) i++;
+    res.splice(i,0,k);
+  });
+  _ordenCarrito=res;
+  return res.slice();
+}
+function _ordenKey(){ return _cartKey()+'_orden'; }
+function _guardarOrden(){
+  try{ if(_ordenCarrito && Object.keys(_carrito).length) sessionStorage.setItem(_ordenKey(),JSON.stringify(_ordenCarrito)); else sessionStorage.removeItem(_ordenKey()); }catch(e){}
+}
+function _cargarOrden(){
+  _ordenCarrito=null;
+  if(!_adminCli) return;
+  try{ var r=sessionStorage.getItem(_ordenKey()); if(r) _ordenCarrito=JSON.parse(r); }catch(e){ _ordenCarrito=null; }
+}
+
 /* Persistencia durante la sesion del navegador (se vacia al cerrar la pestaña) */
 var _carritoCargado=false;
 /* En modo admin cada cliente tiene su propio carrito, para no mezclar pedidos */
 function _cartKey(){ return _adminCli ? ('hm_cart_admin_'+_adminCli) : 'hm_cart'; }
-function _csave(){if(!_carritoCargado)return;try{var d={};Object.keys(_carrito).forEach(function(k){d[k]={qty:_carrito[k].qty,codigo:_carrito[k].p.codigo,modo:_carrito[k].modo||'caja',promo:_carrito[k].promo||null};});sessionStorage.setItem(_cartKey(),JSON.stringify(d));}catch(e){}}
-function _cload(){try{var raw=sessionStorage.getItem(_cartKey());if(!raw)return;var d=JSON.parse(raw);Object.keys(d).forEach(function(k){var info=d[k];var p=PRODUCTOS.find(function(x){return x.codigo===info.codigo;});if(p&&info.qty>0)_carrito[k]={p:p,qty:info.qty,modo:info.modo||'caja',promo:info.promo||null};});}catch(e){}}
+function _csave(){if(!_carritoCargado)return;_guardarOrden();try{var d={};Object.keys(_carrito).forEach(function(k){d[k]={qty:_carrito[k].qty,codigo:_carrito[k].p.codigo,modo:_carrito[k].modo||'caja',promo:_carrito[k].promo||null};});sessionStorage.setItem(_cartKey(),JSON.stringify(d));}catch(e){}}
+function _cload(){_cargarOrden();try{var raw=sessionStorage.getItem(_cartKey());if(!raw)return;var d=JSON.parse(raw);Object.keys(d).forEach(function(k){var info=d[k];var p=PRODUCTOS.find(function(x){return x.codigo===info.codigo;});if(p&&info.qty>0)_carrito[k]={p:p,qty:info.qty,modo:info.modo||'caja',promo:info.promo||null};});}catch(e){}}
 
 /* Selector de la tarjeta: si el producto ya esta en el carrito, el numero es la cantidad
    TOTAL en el carrito y se edita en vivo; si no, es la cantidad que se va a añadir (minimo 1) */
@@ -1821,7 +1877,8 @@ function cerrarCarrito(){
 }
 
 function _renderCarrito(){
-  var el=document.getElementById('cart-items');var keys=Object.keys(_carrito);
+  var el=document.getElementById('cart-items');var keys=_keysOrdenadas();
+  var mover=!!_adminCli && keys.length>1;   // arrastrar lineas: solo en modo admin
   if(!keys.length){
     el.innerHTML='<p class="cart-vacio">El carrito est&#225; vac&#237;o</p>';
     document.getElementById('cart-total-impuestos').textContent='0,00 €';
@@ -1850,19 +1907,21 @@ function _renderCarrito(){
     var pct_rec = (tipoIva==='R') ? (REC[grupo]||0) : 0;
     totalImp += neto * (1 + pct_iva + pct_rec);
 
-    var img=(p.imgs&&p.imgs.length)?'<img class="cart-item-img" src="'+p.imgs[0]+'" alt="" onerror="this.style.display=\'none\'">':'<div class="cart-item-img"></div>';
+    var img=(p.imgs&&p.imgs.length)?'<img class="cart-item-img" src="'+p.imgs[0]+'" alt="" onerror="this.style.visibility=\'hidden\'">':'<div class="cart-item-img"></div>';
     var estim=_esEstimado(p)?'≈ ':'';
     var _pm=_precioAdminDe(p,modo);
     var _pa=_pm!=null?null:_promoAplicada(p,modo);
     var detalle=_pm!=null ? ('<span class="cart-promo" style="color:#8a5a00">PRECIO MANUAL '+pr.toFixed(2).replace('.',',')+'€/'+esc(p.unidad)+'</span>') : _pa ? ('<span class="cart-promo">PROMO '+pr.toFixed(2).replace('.',',')+'€/'+esc(p.unidad)+'</span>') : (pr.toFixed(2).replace('.',',')+'€/'+esc(p.unidad));
     var envaseTxt=(modo==='fraccion')?('Fracci\u00f3n: '+item.qty+' '+esc(unidadFraccionTexto(p))):esc(p.envase||'');
-    html+='<div class="cart-item">'+img+
+    html+='<div class="cart-grupo" data-key="'+esc(key)+'"><div class="cart-item'+(mover?' con-asa':'')+'">'+
+      (mover?'<span class="cart-mover" title="Arrastra para mover la l\u00ednea" aria-label="Mover l\u00ednea">&#10303;</span>':'')+img+
       '<div class="cart-item-info"><strong>'+esc(p.nombre)+'</strong><span>'+envaseTxt+'</span></div>'+
       '<div class="cart-item-ctrl"><span class="cart-item-precio">'+estim+sub.toFixed(2).replace('.',',')+'&nbsp;€</span>'+
       '<div class="cqty-ctrl"><button class="cqty-btn" onclick="_cchg(\''+key+'\',-1)">&minus;</button><span class="cqty-val">'+_fmtNum(item.qty)+'</span><button class="cqty-btn" onclick="_cchg(\''+key+'\',1)">+</button></div>'+
       '<span style="font-size:11px;color:#6b6b78">'+detalle+'</span></div></div>';
     // Regalo de la promocion justo debajo del producto que lo genera (se añade solo, a 0,00)
-    (_reg.anclas[key]||[]).forEach(function(g){ html+=_htmlRegalo(g); });
+    (_reg.anclas[key]||[]).forEach(function(g){ html+=_htmlRegalo(g,mover); });
+    html+='</div>';
   });
   _reg.sueltos.forEach(function(g){ html+=_htmlRegalo(g); });
   _estadoPromos().avisos.forEach(function(a){ html+='<p class="cart-aviso-promo">&#127991; '+esc(a)+'</p>'; });
@@ -1888,11 +1947,13 @@ function _lineaEsPromo(p,modo){
 function _fmtPct(v){ return (v%1 ? v.toFixed(2) : String(v)).replace('.',','); }
 
 function vaciarCarrito(){
-  _carrito={};_csave();_cbadge();_renderCarrito();_cardSyncAll();
+  _carrito={};_ordenCarrito=null;_csave();_cbadge();_renderCarrito();_cardSyncAll();
 }
 
 async function enviarPedido(){
-  var keys=Object.keys(_carrito);
+  // El pedido se graba en el orden del carrito: por codigo ascendente, salvo las lineas
+  // movidas a mano en modo admin. Cada regalo va justo debajo del producto que lo genera.
+  var keys=_keysOrdenadas();
   if(!keys.length){alert('El carrito está vacío.');return;}
 
   var btn=document.getElementById('btn-confirmar-pedido');
@@ -2013,6 +2074,49 @@ async function enviarPedido(){
   btn.disabled=false; btn.textContent='\u2713 Confirmar Pedido';
 }
 
+/* ===== ARRASTRAR LINEAS DEL CARRITO (modo admin) =====
+   Se pulsa el asa de la izquierda y se desliza la linea arriba o abajo (raton o dedo). */
+(function(){
+  var cont=document.getElementById('cart-items'); if(!cont) return;
+  var g=null, asa=null, scrollTimer=null, ultimaY=0;
+  function grupos(){ return Array.prototype.slice.call(cont.querySelectorAll('.cart-grupo')); }
+  function colocar(y){
+    ultimaY=y;
+    var otros=grupos().filter(function(x){return x!==g;});
+    var antes=null;
+    for(var i=0;i<otros.length;i++){
+      var r=otros[i].getBoundingClientRect();
+      if(y < r.top + r.height/2){ antes=otros[i]; break; }
+    }
+    if(antes){ if(g.nextElementSibling!==antes) cont.insertBefore(g, antes); }
+    else { var ult=otros[otros.length-1]; if(ult && ult.nextElementSibling!==g) ult.parentNode.insertBefore(g, ult.nextSibling); }
+  }
+  function autoScroll(){
+    var r=cont.getBoundingClientRect(), d=0;
+    if(ultimaY < r.top+40) d=-8; else if(ultimaY > r.bottom-40) d=8;
+    if(d){ cont.scrollTop+=d; colocar(ultimaY); }
+  }
+  cont.addEventListener('pointerdown',function(e){
+    var h=e.target.closest('.cart-mover'); if(!h) return;
+    e.preventDefault();
+    asa=h; g=h.closest('.cart-grupo'); if(!g) return;
+    g.classList.add('arrastrando');
+    try{ h.setPointerCapture(e.pointerId); }catch(x){}
+    ultimaY=e.clientY;
+    scrollTimer=setInterval(autoScroll,30);
+  });
+  cont.addEventListener('pointermove',function(e){ if(!g) return; e.preventDefault(); colocar(e.clientY); });
+  function soltar(){
+    if(!g) return;
+    clearInterval(scrollTimer); scrollTimer=null;
+    g.classList.remove('arrastrando');
+    _ordenCarrito=grupos().map(function(x){return x.getAttribute('data-key');});
+    g=null; asa=null;
+    _csave(); _renderCarrito();
+  }
+  cont.addEventListener('pointerup',soltar);
+  cont.addEventListener('pointercancel',soltar);
+})();
 /* Carga inicial del carrito guardado en la sesion y actualiza contador y botones */
 (function(){
   _cload();_cbadge();_cardSyncAll();
