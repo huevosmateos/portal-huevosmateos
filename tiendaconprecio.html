@@ -254,6 +254,10 @@ main.tienda{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:co
 .cart-overlay.visible{display:block}
 .cart-panel{position:fixed;top:0;right:-420px;width:420px;max-width:100vw;height:100vh;background:#fff;z-index:600;box-shadow:-4px 0 30px rgba(0,0,0,.18);display:flex;flex-direction:column;transition:right .3s}
 .cart-panel.abierto{right:0}
+/* Movil: el carrito ocupa solo la parte visible de la pantalla (sin quedar debajo de la barra
+   del navegador), asi se ven siempre Confirmar Pedido y Vaciar carrito */
+.cart-panel{height:100dvh}
+body:has(#cart-panel.abierto) .wsp-float{display:none}
 .cart-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #e7e7ef}
 .cart-head h3{margin:0;font-size:18px}
 .cart-close{background:none;border:none;font-size:28px;cursor:pointer;color:#6b6b78;line-height:1}
@@ -387,6 +391,28 @@ main.tienda{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:co
 .hab-lista .hab-qty .cqty-btn{width:29px;height:34px;font-size:18px}
 .hab-lista .hab-qty{flex:0 0 auto}
 .hab-lista .c-foto{width:62px}
+/* PC: que la tabla quepa entera sin desplazar a la derecha */
+@media(min-width:601px){
+  .hab-lista th,.hab-lista td{padding-left:7px;padding-right:7px}
+  .hab-lista th.c-hist{white-space:normal;line-height:1.2}
+  .hab-lista .c-foto{width:58px}
+  .hab-lista .pre-edit{flex-wrap:wrap;gap:3px 5px}
+  .hab-lista .pre-edit input{width:72px}
+  .hab-lista .pre-ud{width:100%;font-size:11.5px;line-height:1.2}
+  .hab-lista .c-art{min-width:150px}
+}
+@media(min-width:861px) and (max-width:1000px){
+  .tienda-grid{grid-template-columns:170px 1fr;gap:14px}
+  .hab-lista .c-art{min-width:120px}
+  .hab-lista .c-foto{width:52px}
+}
+@media(min-width:861px) and (max-width:940px){
+  .hab-lista th,.hab-lista td{padding-left:4px;padding-right:4px}
+  .hab-lista .pre-edit input{width:62px}
+  .hab-lista .c-art{min-width:100px}
+  .hab-lista .hab-qty .cqty-btn{width:26px}
+  .hab-lista .hab-cant{width:50px}
+}
 .hab-lista th.c-ord{cursor:pointer;user-select:none;white-space:nowrap}
 .hab-lista th.c-ord:hover{background:var(--azul2)}
 .hab-lista .flecha-movil{display:none}
@@ -1101,7 +1127,7 @@ function filaHabitual(p){
     '<td class=\'c-hist-movil\'>'+(c.fecha?'\u00dalt. alb. <b>'+esc(_fmtFecha(c.fecha).replace(/\/(\d\d)(\d\d)$/,'/$2'))+'</b>'+
         (c.uds!=null?' &middot; <b>'+esc(_fmtNum(c.uds))+'</b> ud.':'')+
         (c.precio!=null?' &middot; <b>'+esc(_fmt2(c.precio))+' &euro;</b>':''):'')+'</td>'+
-    '<td class=\'c-fec c-hist\'>'+esc(_fmtFecha(c.fecha))+'</td>'+
+    '<td class=\'c-fec c-hist\'>'+esc(_fmtFecha(c.fecha).replace(/\/(\d\d)(\d\d)$/,'/$2'))+'</td>'+
     '<td class=\'c-num c-hist\'>'+(c.uds!=null?esc(_fmtNum(c.uds)):'')+'</td>'+
     '<td class=\'c-num c-hist\'>'+(c.precio!=null?esc(_fmt2(c.precio))+' &euro;':'')+'</td>'+
     '</tr>';

@@ -643,9 +643,9 @@ function pintarListaRuta(){
   var html = '', total = 0;
   _rutasSel.forEach(function(rc){
     var filas = CLI_RUTA.filter(function(x){ return x.codigo_ruta === rc; });
-    // por orden de ruta; los que tienen orden 0 al final, por codigo
+    // por OrdenRutaNuevo ascendente (el 0 es el primero); a igual orden, por codigo
     filas.sort(function(a,b){
-      var oa = a.orden>0 ? a.orden : 1e9, ob = b.orden>0 ? b.orden : 1e9;
+      var oa = Number(a.orden)||0, ob = Number(b.orden)||0;
       return oa!==ob ? oa-ob : String(a.codigo_cliente).localeCompare(String(b.codigo_cliente));
     });
     if(tokens.length){
@@ -667,7 +667,7 @@ function pintarListaRuta(){
         ? '<div class="ult'+(dias!==null && dias>30 ? ' viejo' : '')+'">Últ. alb.<br><b>'+esc(fechaCorta(x.fecha_ult_albaran))+'</b></div>'
         : '<div class="ult">Sin<br>albaranes</div>';
       return '<div class="ruta-cli'+(c?'':' nodisp')+(x.codigo_cliente===_ultCliRuta?' ultimo':'')+'" data-cod="'+esc(x.codigo_cliente)+'">'+
-        '<span class="ord">'+(x.orden>0 ? esc(x.orden) : '&ndash;')+'</span>'+
+        '<span class="ord">'+esc(x.orden!=null ? x.orden : 0)+'</span>'+
         '<span class="res-cod">'+esc(x.codigo_cliente)+'</span>'+
         '<div><div class="res-nom"><span class="cod-m">'+esc(x.codigo_cliente)+' </span>'+resaltar(principal, tokens)+'</div>'+
           (fiscal ? '<div class="res-fis">'+resaltar(fiscal, tokens)+'</div>' : '')+
