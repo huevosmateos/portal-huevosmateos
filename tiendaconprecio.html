@@ -972,8 +972,11 @@ function _dlgSalir(si){
 }
 // Franja amarilla fija arriba para que quede claro que es un pedido en nombre del cliente
 function _mostrarBannerAdmin(){
-  if(document.getElementById('admin-banner')) return;
+  // Franja naranja de MODO ADMINISTRADOR quitada (dic 2026): el cliente ya se ve en la cabecera
+  // y se vuelve al panel desde el boton Menu. Solo se cambia el titulo de la pestaña.
   var nom = _clienteNomCom || _clienteNombre || '';
+  document.title = 'Pedido para ' + nom + ' - Huevos Mateos';
+  return;
   var b = document.createElement('div');
   b.id = 'admin-banner';
   b.style.cssText = 'background:#f5b301;color:#1d1d27;font-size:14px;font-weight:700;padding:8px 16px;text-align:center;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap';
