@@ -73,6 +73,8 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:40px 20px}
 .res-fis{font-size:12.5px;color:var(--gris);line-height:1.3}
 .res-pob{font-size:12.5px;color:var(--gris);text-align:right;white-space:nowrap}
 .res-tel{display:block;font-size:12.5px;color:var(--azul);font-weight:700}
+.cod-m{display:none;color:var(--azul)}
+@media(max-width:600px){.ruta-cli .cod-m{display:inline}}
 .vacio{padding:18px;color:var(--gris);font-size:14px;background:#fff}
 mark{background:#fff1c2;color:inherit;padding:0 1px;border-radius:2px}
 
@@ -96,6 +98,39 @@ mark{background:#fff1c2;color:inherit;padding:0 1px;border-radius:2px}
 .btn-pri{background:var(--azul);color:#fff;border:none;padding:13px 22px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .btn-pri:disabled{opacity:.5;cursor:not-allowed}
 
+/* BUSCAR POR RUTA */
+#bloque-ruta{display:none}
+.rutas-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.rutas-cab h3{font-size:18px;color:var(--azul);margin:0}
+.rutas-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:7px;margin-bottom:12px}
+.chip-ruta{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border:1px solid var(--linea);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--txt);cursor:pointer}
+.chip-ruta:hover{border-color:var(--azul)}
+.chip-ruta .ck{flex:0 0 18px;height:18px;border:2px solid #c9c9dc;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.chip-ruta.on{background:#eef0ff;border-color:var(--azul);color:var(--azul)}
+.chip-ruta.on .ck{background:var(--azul);border-color:var(--azul)}
+.chip-ruta .n{margin-left:auto;font-size:11.5px;color:var(--gris);font-weight:500}
+.rutas-resumen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#eef0ff;border:1px solid #dcdcfb;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.rutas-resumen b{color:var(--azul)}
+.rutas-resumen button,.rutas-cab button{margin-left:auto;background:#fff;border:2px solid var(--azul);color:var(--azul);border-radius:8px;padding:6px 14px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.ruta-tit{margin:16px 0 6px;font-size:15px;font-weight:700;color:var(--azul);border-bottom:2px solid var(--yema);padding-bottom:4px}
+.ruta-tit small{color:var(--gris);font-weight:500}
+.ruta-lista{border:1px solid var(--linea);border-radius:10px;overflow:hidden}
+.ruta-cli{display:grid;grid-template-columns:38px 56px 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--linea);background:#fff;cursor:pointer}
+.ruta-cli:last-child{border-bottom:none}
+.ruta-cli:hover{background:#eef0ff}
+.ruta-cli.ultimo{background:#fff8e1;box-shadow:inset 4px 0 0 var(--yema)}
+.ruta-cli.nodisp{cursor:default;opacity:.55}
+.ruta-cli .ord{font-size:12px;color:var(--gris);text-align:right}
+.ruta-cli .ult{font-size:12.5px;color:var(--gris);text-align:right;white-space:nowrap;line-height:1.35}
+.ruta-cli .ult b{color:var(--txt)}
+.ruta-cli .ult.viejo b{color:var(--err)}
+@media(max-width:600px){
+  .rutas-chips{grid-template-columns:1fr 1fr}
+  .chip-ruta{font-size:12.5px;padding:7px 8px}
+  .chip-ruta .n{display:none}
+  .ruta-cli{grid-template-columns:28px 1fr auto;gap:8px;padding:9px 10px}
+  .ruta-cli .res-cod{display:none}
+}
 #vista-cargando{text-align:center;color:var(--gris);padding-top:60px}
 .pie{background:var(--azul);color:#cfcffb;text-align:center;font-size:13px;padding:16px}
 
@@ -165,8 +200,8 @@ mark{background:#fff1c2;color:inherit;padding:0 1px;border-radius:2px}
     </div>
 
     <div class="tabs">
-      <button class="tab activo" type="button">&#128269; Buscar cliente</button>
-      <button class="tab" type="button" disabled title="Próximamente">&#128666; Buscar por ruta</button>
+      <button class="tab activo" id="tab-buscar" type="button" onclick="verModo('buscar')">&#128269; Buscar cliente</button>
+      <button class="tab" id="tab-ruta" type="button" onclick="verModo('ruta')">&#128666; Buscar por ruta</button>
       <a class="tab" href="pedidos_proveedores.html">&#128230; Pedidos a proveedores</a>
       <div class="acc-top" id="acc-top">
         <button class="btn-pri" type="button" onclick="hacerPedido()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>Hacer pedido para este cliente</button>
@@ -181,6 +216,19 @@ mark{background:#fff1c2;color:inherit;padding:0 1px;border-radius:2px}
       </div>
       <p class="info-busq" id="info-busq">Cargando clientes...</p>
       <div class="resultados" id="resultados"></div>
+    </div>
+
+    <!-- BUSCAR POR RUTA -->
+    <div class="tarjeta" id="bloque-ruta">
+      <div id="ruta-sel"></div>
+      <div id="ruta-cuerpo" style="display:none">
+        <div class="buscador-wrap">
+          <span class="lupa">&#128269;</span>
+          <input type="search" id="q-ruta" placeholder="Filtrar los clientes de las rutas elegidas..." autocomplete="off">
+        </div>
+        <p class="info-busq" id="info-ruta"></p>
+        <div id="lista-ruta"></div>
+      </div>
     </div>
 
     <!-- FICHA DEL CLIENTE SELECCIONADO -->
@@ -302,7 +350,11 @@ async function loginAdmin(){
   entrarPanel(res.data.user);
 }
 async function cerrarSesion(){
-  try{ sessionStorage.removeItem('hm_admin_cliente'); }catch(e){}
+  try{ sessionStorage.removeItem('hm_admin_cliente'); sessionStorage.removeItem('hm_admin_modo'); sessionStorage.removeItem('hm_admin_rutas'); sessionStorage.removeItem('hm_admin_ult_ruta'); }catch(e){}
+  _modo = 'buscar'; _rutasSel = []; _ultCliRuta = null;
+  document.getElementById('bloque-ruta').style.display = 'none';
+  document.getElementById('tab-buscar').classList.add('activo');
+  document.getElementById('tab-ruta').classList.remove('activo');
   await sb.auth.signOut();
   _adminEmail = ''; CLIENTES = []; _clienteSel = null;
   document.getElementById('acc-top').classList.remove('on');
@@ -339,7 +391,11 @@ async function cargarClientes(){
   inp.disabled = false;
   info.textContent = CLIENTES.length + ' clientes disponibles. Escribe al menos 2 letras.';
   if(!CLIENTES.length) info.textContent = 'No se ha recibido ningún cliente. Revisa el permiso del admin en Supabase.';
-  inp.focus();
+  // Si estabamos en "Buscar por ruta", se vuelve a ese modo con las mismas rutas
+  var modoGuardado = null;
+  try{ modoGuardado = sessionStorage.getItem('hm_admin_modo'); }catch(e){}
+  if(modoGuardado === 'ruta'){ await verModo('ruta', true); }
+  else inp.focus();
   // Si volvemos de la tienda, reabrir la ficha del cliente con el que estabamos
   var ultimo = null;
   try{ ultimo = sessionStorage.getItem('hm_admin_cliente'); }catch(e){}
@@ -423,6 +479,8 @@ function seleccionarCliente(c){
   _clienteSel = c;
   document.getElementById('resultados').style.display = 'none';
   document.getElementById('bloque-buscador').style.display = 'none';
+  document.getElementById('bloque-ruta').style.display = 'none';
+  var fUlt = (typeof ULT_ALB!=='undefined' && ULT_ALB[c.codigo]) ? fechaCorta(ULT_ALB[c.codigo]) : '';
 
   var principal = c.nombre_comercial || c.nombre || '(sin nombre)';
   var email = emailReal(c.email);
@@ -449,6 +507,7 @@ function seleccionarCliente(c){
       dato('Email', email ? '<a href="mailto:'+esc(email)+'">'+esc(email)+'</a>' : '')+
       dato('Tarifa', (c.tarifa!=null ? 'Tarifa '+esc(c.tarifa) : ''))+
       dato('Tipo de IVA', esc(tipoIva))+
+      (fUlt ? dato('Último albarán', esc(fUlt)) : '')+
     '</div>';
   var f = document.getElementById('ficha');
   f.innerHTML = html;
@@ -467,13 +526,182 @@ function cambiarCliente(){
   try{ sessionStorage.removeItem('hm_admin_cliente'); }catch(e){}
   document.getElementById('ficha').style.display = 'none';
   document.getElementById('acc-top').classList.remove('on');
+  if(_modo === 'ruta'){ mostrarListaRuta(true); return; }
   document.getElementById('bloque-buscador').style.display = 'block';
   var inp = document.getElementById('q-cli');
   inp.focus(); inp.select();
   buscar();
 }
 
+// ---------------- buscar por ruta ----------------
+// Rutas de visita (tablas rutas y clientes_ruta de Supabase, las sube 8_subir_rutas.py).
+// El comercial elige una o varias rutas y le salen sus clientes por orden de ruta.
+var RUTAS = [], CLI_RUTA = [], ULT_ALB = {}, _rutasCargadas = false;
+var _modo = 'buscar', _rutasSel = [], _rutasAbiertas = true, _ultCliRuta = null;
+function fechaCorta(iso){ if(!iso) return ''; var p=String(iso).slice(0,10).split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0].slice(2) : iso; }
+function diasDesde(iso){ if(!iso) return null; var p=String(iso).slice(0,10).split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]); return Math.floor((new Date()-d)/86400000); }
+function guardarEstadoRuta(){
+  try{
+    sessionStorage.setItem('hm_admin_modo', _modo);
+    sessionStorage.setItem('hm_admin_rutas', JSON.stringify(_rutasSel));
+    if(_ultCliRuta) sessionStorage.setItem('hm_admin_ult_ruta', _ultCliRuta); else sessionStorage.removeItem('hm_admin_ult_ruta');
+  }catch(e){}
+}
+async function cargarRutas(){
+  if(_rutasCargadas) return true;
+  var info = document.getElementById('ruta-sel');
+  info.innerHTML = '<p class="info-busq">Cargando rutas...</p>';
+  var r = await sb.from('rutas').select('codigo,nombre,descripcion').order('codigo', { ascending: true });
+  if(r.error){ info.innerHTML = '<p class="info-busq">Error al cargar las rutas: '+esc(r.error.message)+'</p>'; return false; }
+  RUTAS = r.data || [];
+  var todos = [], desde = 0, lote = 1000;
+  while(true){
+    var q = await sb.from('clientes_ruta').select('codigo_ruta,codigo_cliente,orden,fecha_ult_albaran')
+      .order('codigo_ruta', { ascending: true }).order('orden', { ascending: true }).range(desde, desde + lote - 1);
+    if(q.error){ info.innerHTML = '<p class="info-busq">Error al cargar los clientes de las rutas: '+esc(q.error.message)+'</p>'; return false; }
+    todos = todos.concat(q.data || []);
+    if(!q.data || q.data.length < lote) break;
+    desde += lote;
+  }
+  CLI_RUTA = todos;
+  ULT_ALB = {};
+  CLI_RUTA.forEach(function(x){ if(x.fecha_ult_albaran) ULT_ALB[x.codigo_cliente] = String(x.fecha_ult_albaran).slice(0,10); });
+  _rutasCargadas = true;
+  return true;
+}
+async function verModo(m, restaurando){
+  _modo = m;
+  document.getElementById('tab-buscar').classList.toggle('activo', m==='buscar');
+  document.getElementById('tab-ruta').classList.toggle('activo', m==='ruta');
+  // al cambiar de pestaña se cierra la ficha abierta
+  if(!restaurando){
+    _clienteSel = null;
+    try{ sessionStorage.removeItem('hm_admin_cliente'); }catch(e){}
+    document.getElementById('ficha').style.display = 'none';
+    document.getElementById('acc-top').classList.remove('on');
+  }
+  document.getElementById('bloque-buscador').style.display = m==='buscar' ? 'block' : 'none';
+  document.getElementById('bloque-ruta').style.display = m==='ruta' ? 'block' : 'none';
+  document.querySelector('.panel-head p').textContent = m==='ruta'
+    ? 'Elige una o varias rutas y pulsa el cliente que vas a visitar.'
+    : 'Busca el cliente por nombre comercial, razón social, código, población o teléfono.';
+  if(m==='ruta'){
+    if(restaurando){
+      try{ _rutasSel = JSON.parse(sessionStorage.getItem('hm_admin_rutas')||'[]') || []; }catch(e){ _rutasSel = []; }
+      try{ _ultCliRuta = sessionStorage.getItem('hm_admin_ult_ruta') || null; }catch(e){}
+      _rutasAbiertas = !_rutasSel.length;
+    }
+    var ok = await cargarRutas();
+    if(ok) pintarRutas();
+  } else {
+    var inp = document.getElementById('q-cli'); if(inp && !inp.disabled) inp.focus();
+  }
+  guardarEstadoRuta();
+}
+function nombreRuta(cod){ var r = RUTAS.find(function(x){ return x.codigo===cod; }); return r ? (r.nombre || ('Ruta '+cod)) : ('Ruta '+cod); }
+function toggleRuta(cod){
+  var i = _rutasSel.indexOf(cod);
+  if(i>=0) _rutasSel.splice(i,1); else _rutasSel.push(cod);
+  _rutasSel.sort(function(a,b){ return a-b; });
+  guardarEstadoRuta();
+  pintarRutas();
+}
+function abrirRutas(si){ _rutasAbiertas = si; pintarRutas(); }
+function pintarRutas(){
+  var sel = document.getElementById('ruta-sel');
+  var cuenta = {};
+  CLI_RUTA.forEach(function(x){ cuenta[x.codigo_ruta] = (cuenta[x.codigo_ruta]||0) + 1; });
+  if(!RUTAS.length){
+    sel.innerHTML = '<p class="info-busq">No hay rutas en Supabase. Ejecuta 8_subir_rutas.py en el PC.</p>';
+    document.getElementById('ruta-cuerpo').style.display = 'none';
+    return;
+  }
+  if(_rutasAbiertas || !_rutasSel.length){
+    sel.innerHTML =
+      '<div class="rutas-cab"><h3>Elige las rutas de hoy</h3>'+
+        (_rutasSel.length ? '<button type="button" onclick="abrirRutas(false)">Ver clientes ('+_rutasSel.length+' ruta'+(_rutasSel.length===1?'':'s')+')</button>' : '')+
+      '</div>'+
+      '<div class="rutas-chips">'+RUTAS.map(function(r){
+        var on = _rutasSel.indexOf(r.codigo) >= 0;
+        return '<button type="button" class="chip-ruta'+(on?' on':'')+'" onclick="toggleRuta('+r.codigo+')" title="'+esc(r.descripcion||'')+'">'+
+          '<span class="ck">'+(on?'&#10003;':'')+'</span>'+esc(r.nombre || ('Ruta '+r.codigo))+
+          '<span class="n">'+(cuenta[r.codigo]||0)+'</span></button>';
+      }).join('')+'</div>';
+  } else {
+    sel.innerHTML = '<div class="rutas-resumen">&#128666; <span>'+_rutasSel.map(function(c){ return '<b>'+esc(nombreRuta(c))+'</b>'; }).join(' &middot; ')+'</span>'+
+      '<button type="button" onclick="abrirRutas(true)">Cambiar rutas</button></div>';
+  }
+  pintarListaRuta();
+}
+function pintarListaRuta(){
+  var cuerpo = document.getElementById('ruta-cuerpo');
+  if(!_rutasSel.length){ cuerpo.style.display = 'none'; return; }
+  cuerpo.style.display = 'block';
+  var q = document.getElementById('q-ruta').value || '';
+  var tokens = norm(q).split(' ').filter(Boolean);
+  var porCod = {}; CLIENTES.forEach(function(c){ porCod[c.codigo] = c; });
+  var html = '', total = 0;
+  _rutasSel.forEach(function(rc){
+    var filas = CLI_RUTA.filter(function(x){ return x.codigo_ruta === rc; });
+    // por orden de ruta; los que tienen orden 0 al final, por codigo
+    filas.sort(function(a,b){
+      var oa = a.orden>0 ? a.orden : 1e9, ob = b.orden>0 ? b.orden : 1e9;
+      return oa!==ob ? oa-ob : String(a.codigo_cliente).localeCompare(String(b.codigo_cliente));
+    });
+    if(tokens.length){
+      filas = filas.filter(function(x){
+        var c = porCod[x.codigo_cliente]; var s = c ? c._s : norm(x.codigo_cliente);
+        for(var i=0;i<tokens.length;i++){ if(s.indexOf(tokens[i]) < 0) return false; }
+        return true;
+      });
+    }
+    total += filas.length;
+    html += '<div class="ruta-tit">'+esc(nombreRuta(rc))+' <small>('+filas.length+' cliente'+(filas.length===1?'':'s')+')</small></div>';
+    if(!filas.length){ html += '<div class="vacio">Sin clientes'+(tokens.length?' que coincidan':'')+'.</div>'; return; }
+    html += '<div class="ruta-lista">'+filas.map(function(x){
+      var c = porCod[x.codigo_cliente];
+      var principal = c ? (c.nombre_comercial || c.nombre || '(sin nombre)') : '(cliente no disponible en la web)';
+      var fiscal = c && c.nombre && c.nombre !== principal ? c.nombre : '';
+      var dias = diasDesde(x.fecha_ult_albaran);
+      var ult = x.fecha_ult_albaran
+        ? '<div class="ult'+(dias!==null && dias>30 ? ' viejo' : '')+'">Últ. alb.<br><b>'+esc(fechaCorta(x.fecha_ult_albaran))+'</b></div>'
+        : '<div class="ult">Sin<br>albaranes</div>';
+      return '<div class="ruta-cli'+(c?'':' nodisp')+(x.codigo_cliente===_ultCliRuta?' ultimo':'')+'" data-cod="'+esc(x.codigo_cliente)+'">'+
+        '<span class="ord">'+(x.orden>0 ? esc(x.orden) : '&ndash;')+'</span>'+
+        '<span class="res-cod">'+esc(x.codigo_cliente)+'</span>'+
+        '<div><div class="res-nom"><span class="cod-m">'+esc(x.codigo_cliente)+' </span>'+resaltar(principal, tokens)+'</div>'+
+          (fiscal ? '<div class="res-fis">'+resaltar(fiscal, tokens)+'</div>' : '')+
+          (c && c.poblacion ? '<div class="res-fis">'+resaltar(c.poblacion, tokens)+'</div>' : '')+'</div>'+
+        ult+
+      '</div>';
+    }).join('')+'</div>';
+  });
+  document.getElementById('lista-ruta').innerHTML = html;
+  document.getElementById('info-ruta').textContent = total+' cliente'+(total===1?'':'s')+' en '+_rutasSel.length+' ruta'+(_rutasSel.length===1?'':'s')+'. Pulsa el cliente para ver su ficha.';
+}
+function mostrarListaRuta(irAlUltimo){
+  document.getElementById('bloque-buscador').style.display = 'none';
+  document.getElementById('bloque-ruta').style.display = 'block';
+  pintarRutas();
+  if(irAlUltimo && _ultCliRuta){
+    var el = document.querySelector('.ruta-cli[data-cod="'+_ultCliRuta+'"]');
+    if(el) setTimeout(function(){ el.scrollIntoView({ block: 'center' }); }, 50);
+  }
+}
+function abrirDesdeRuta(cod){
+  var c = CLIENTES.find(function(x){ return x.codigo === cod; });
+  if(!c){ alert('El cliente '+cod+' no está disponible en la web (puede estar bloqueado en el ERP).'); return; }
+  _ultCliRuta = cod;
+  guardarEstadoRuta();
+  seleccionarCliente(c);
+}
+
 // ---------------- eventos ----------------
+document.getElementById('lista-ruta').addEventListener('click', function(e){
+  var el = e.target.closest('.ruta-cli'); if(!el) return;
+  abrirDesdeRuta(el.getAttribute('data-cod'));
+});
+document.getElementById('q-ruta').addEventListener('input', pintarListaRuta);
 document.getElementById('adm-email').addEventListener('keydown', function(e){
   if(e.key==='Enter'){ e.preventDefault(); document.getElementById('adm-pass').focus(); }
 });
