@@ -199,10 +199,41 @@ function pintarBarra(){
 }
 
 /* ---------- lista ---------- */
+// Unidad de lo que se vende suelto, sacada del formato: la palabra que va detras del numero de la caja.
+// "Cajas de 12 latas de 950 gr" -> latas; "Cajas de 4 piezas de 800g" -> piezas; "Cajas de 5 kilos 25 piezas" -> piezas.
+// Los gramos y kilos nunca son la unidad: si el formato no dice otra cosa, son piezas. Con cantidad 1, en singular.
+function palabraSuelta(formato, unidad, n) {
+  var re = /\d+(?:[.,]\d+)?\s*([a-z\u00c0-\u00ff][a-z\u00c0-\u00ff ]*)/gi, m, w = '', litros = '';
+  while(!w && (m = re.exec(formato || ''))){
+    var x = m[1].toLowerCase().replace(/\s+de(\s.*)?$/, '').trim();
+    if(/^(g|gr|grs|grm|grms|gramos?|kg|kgs|kilos?|cc|cl|ml)( |$)/.test(x)) continue;
+    if(/^(l|lt|lts|litros?)( |$)/.test(x)){ litros = litros || 'litros'; continue; }
+    w = x;
+  }
+  w = w || litros || String(unidad || '').toLowerCase().trim();
+  if(!w || /^(g|gr|kg|kilos?)$/.test(w)) w = 'piezas';
+  var corto = {ud: 'unidades', uds: 'unidades', pz: 'piezas', pzs: 'piezas', bot: 'botellas'};
+  w = corto[w] || w;
+  return w.split(' ').map(function(p, i){
+    if(n !== 1) return i === 0 && /[aeiouk]$/.test(p) ? p + 's' : p;
+    if(/ces$/.test(p)) return p.slice(0, -3) + 'z';
+    if(/dades$/.test(p)) return p.slice(0, -2);
+    if(/ones$/.test(p)) return p.slice(0, -4) + '\u00f3n';
+    if(/ines$/.test(p)) return p.slice(0, -4) + '\u00edn';
+    return p.replace(/s$/, '');
+  }).join(' ');
+}
+// Productos en los que una caja es una sola pieza ("Piezas de 3 kilos", "Caja de 1 pieza de 4 kg"): se dice pieza, no caja.
+// No vale para los que tienen fraccion, porque su caja trae varias.
+function cajaEsPieza(formato, tieneFraccion){
+  var t = String(formato || '');
+  return !tieneFraccion && (/^\s*(por\s+)?(piezas?|pz)\b(?!.*\bcajas?\b)/i.test(t) || /^\s*cajas?\s+de\s+1\s+(pieza|pz)\b/i.test(t));
+}
+function envases(p, n){ return cajaEsPieza(p.e, !!p.f) ? (n === 1 ? 'pieza' : 'piezas') : (n === 1 ? 'caja' : 'cajas'); }
 function ultima(h, p){
   if(!h || !h.fecha) return '';
   var f = h.fecha.split('-'), q;
-  if(h.cajas > 0) q = num(h.cajas) + (h.cajas === 1 ? ' caja' : ' cajas');
+  if(h.cajas > 0) q = num(h.cajas) + ' ' + envases(p, h.cajas);
   else if(h.uds > 0) q = num(h.uds) + ' ' + p.u.toLowerCase();
   else return '';
   return '<div class="ult">Última vez: <b>' + esc(q) + '</b>, ' + f[2] + '/' + f[1] + '</div>';
@@ -220,7 +251,7 @@ function fila(c, ult){
     '<div class="cant"><div class="paso"><button type="button" data-d="-1" aria-label="Quitar ' + esc(p.n) + '">&minus;</button>' +
       '<input type="text" inputmode="numeric" autocomplete="off" value="' + q + '" aria-label="Cantidad de ' + esc(p.n) + '">' +
       '<button type="button" data-d="1" aria-label="Añadir ' + esc(p.n) + '">+</button></div>' +
-      '<div class="uni">' + (fr ? esc(p.f.u) : (q === 1 ? 'caja' : 'cajas')) + '</div></div>' +
+      '<div class="uni">' + (fr ? esc(palabraSuelta(p.e, p.u, q)) : envases(p, q)) + '</div></div>' +
     (extra ? '<div class="extra">' + extra + '</div>' : '') + '</div>';
 }
 function pintarLista(){
@@ -273,8 +304,10 @@ function pintarRevision(d){
   resumen = d.resumen;
   var r = d.resumen, ap = r.aprox ? '&asymp; ' : '', h = '';
   r.lineas.forEach(function(l){
+    var pl = PROD[l.codigo], cant = l.cantidad;
+    if(pl && cajaEsPieza(pl.e, !!pl.f)) cant = String(cant).replace(/^([\d.,]+) caja(s?)$/, '$1 pieza$2');
     h += '<div class="lin' + (l.regalo ? ' regalo' : '') + '"><b>' + (l.regalo ? 'REGALO: ' : '') + esc(l.nombre) + '</b><span class="imp">' + (l.estimado && !l.regalo ? '&asymp; ' : '') + esc(l.subtotal) + ' &euro;</span>' +
-      '<small>' + esc(l.cantidad) + (l.regalo ? '' : ' a ' + esc(l.precio) + ' € / ' + esc(l.unidad.toLowerCase())) + (l.promo && !l.regalo ? ', en promoción' : '') + '</small></div>';
+      '<small>' + esc(cant) + (l.regalo ? '' : ' a ' + esc(l.precio) + ' € / ' + esc(l.unidad.toLowerCase())) + (l.promo && !l.regalo ? ', en promoción' : '') + '</small></div>';
   });
   (d.avisos || []).forEach(function(a){ h += '<p class="nota">' + esc(a) + '</p>'; });
   h += '<div class="tot">' + (r.dto_importe ? '<div><span>Descuento ' + esc(num(r.dto_pct)) + ' %</span><span>&minus;' + esc(r.dto_importe) + ' &euro;</span></div>' : '') +

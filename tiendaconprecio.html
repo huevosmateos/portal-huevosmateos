@@ -327,6 +327,7 @@ body:has(#cart-panel.abierto) .wsp-float{display:none}
 .hab-lista th{position:sticky;top:0;background:var(--azul);color:#fff;font-weight:700;text-align:left;padding:8px 10px;white-space:nowrap;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
 .hab-lista td{padding:6px 10px;border-top:1px solid var(--linea);vertical-align:middle}
 .hab-lista tr:nth-child(even) td{background:#fafafb}
+.hab-lista tbody tr{scroll-margin:56px 0 12px}
 .hab-lista .c-pre{white-space:nowrap}
 .hab-lista .pre-edit{display:flex;align-items:center;gap:5px}
 .hab-lista .pre-edit input{width:78px;padding:5px 7px;border:1px solid #c9c9dc;border-radius:6px;font-family:inherit;font-size:14px;font-weight:700;color:var(--azul);text-align:right;background:#fff}
@@ -343,6 +344,7 @@ body:has(#cart-panel.abierto) .wsp-float{display:none}
 .hab-lista td.c-hist-movil{display:none}
 .hab-lista .pre-edit .esp{margin-left:2px}
 .hab-lista .c-cod{font-weight:700;color:var(--azul);white-space:nowrap}
+.hab-lista th.c-cod{color:#fff}
 .hab-lista .c-art b{display:block;font-weight:700;line-height:1.3}
 .hab-lista .c-art small{color:var(--gris);font-size:12px}
 .hab-lista .c-num{text-align:right;white-space:nowrap}
@@ -431,6 +433,20 @@ body:has(#cart-panel.abierto) .wsp-float{display:none}
 .hab-lista .hab-txt:not(:empty){margin-top:3px}
 .hab-lista .hab-txt.noCajas{color:#8a3d00}
 .hab-lista .hab-qty.incart .hab-cant{border-color:#1a7f37;color:#1a7f37;background:#fff}
+/* Titulos dentro de la lista: familia o promocion */
+.hab-lista tr.sep td{background:#fff!important;white-space:normal}
+.hab-lista tr.sep-fam td{font-size:17px;font-weight:700;color:var(--azul);padding-top:16px;border-bottom:2px solid var(--yema)}
+.hab-lista tr.sep-fam small{color:var(--gris);font-weight:400;font-size:13px}
+.hab-lista tr.sep-promo td{background:#fff8e1!important;padding:0}
+.hab-lista tr.sep-promo .promo-head{margin:0;border:0;border-top:3px solid var(--yema);border-radius:0;background:transparent;padding:9px 14px}
+.hab-lista tr.sep-promo .promo-head h2{font-size:18px;margin:0 0 3px}
+.hab-lista td.c-hist-movil:empty{display:none!important}
+@media(max-width:600px){
+  .hab-lista tbody tr.sep{display:block;padding:0}
+  .hab-lista tr.sep-fam td{padding:14px 8px 6px;font-size:15.5px;border-bottom:2px solid var(--yema)!important}
+  .hab-lista tr.sep-promo .promo-head{padding:9px 10px}
+  .hab-lista tr.sep-promo .promo-head h2{font-size:16px}
+}
 /* Linea con cantidad: toda la fila verde claro y el cuadro de cantidad un verde algo mas oscuro */
 .hab-lista tbody tr.con-cant,
 .hab-lista tbody tr.con-cant td:not(.c-hist-movil){background:#effaf2!important}
@@ -549,6 +565,45 @@ body:has(#cart-panel.abierto) .hm-inst{display:none!important}
   .nav a{padding:8px 20px}
   #nav-login-widget .nav-logged{height:42px;box-sizing:border-box;padding-top:0;padding-bottom:0}
 }
+/* MODO ADMIN: aviso de pedidos del cliente que el PC aun no se ha descargado */
+#ped-barra{flex:0 0 auto;margin:0 0 8px}
+.ped-fila{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e3f6e9;border:1px solid #8fd0a5;border-radius:9px;padding:7px 12px;font-size:14px;line-height:1.35;color:#124d2b}
+.ped-fila+.ped-fila{margin-top:6px}
+.ped-fila button{flex:0 0 auto;background:#1a7a4a;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ped-fila.gris{background:#f3f3f7;border-color:#d5d5e2;color:#4a4a57}
+.ped-fila.edit{background:#fff3cd;border-color:#f0c14b;color:#5a4300}
+.ped-fila.edit button{background:#fff;color:#5a4300;border:1px solid #c79a2a}
+.ped-fila.mal{background:#fdecea;border-color:#e6a49d;color:#8c1d13}
+.ped-fila.mal button{background:#c0392b}
+/* MODO ADMIN (PC y movil): accesos directos en la cabecera en lugar del boton Menu */
+.adm-btn{display:none}
+.hm-admin .menu-wrap{display:none}
+.hm-admin .adm-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;background:var(--azul);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:9px;font-family:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
+.hm-admin .adm-btn:hover{background:var(--azul2)}
+@media(max-width:600px){
+  .hm-admin .top-left{padding-right:0}
+  .hm-admin .top-right{flex-direction:column;align-items:stretch;gap:6px;padding-bottom:4px}
+  .hm-admin #nav-login-widget{max-width:100%}
+  .hm-admin .top-acciones{margin:0;gap:6px}
+  .hm-admin .adm-btn{flex:1 1 auto;padding:0 8px;font-size:13px}
+  .hm-admin .top-acciones .cart-header-btn{margin-top:0;height:38px;padding:0 12px;flex:0 0 auto}
+}
+/* MODO ADMIN EN PC Y TABLETA: sin logo, telefonos ni menu de paginas; cliente, Menu y Carrito en la franja azul,
+   para que quede mas sitio para la lista de productos */
+@media(min-width:601px){
+  .hm-admin .nav,.hm-admin .top-left,.hm-admin .tit-hab-admin{display:none}
+  .hm-admin .top{background:var(--azul);border-bottom:0}
+  .hm-admin .top-inner{padding:5px 20px}
+  .hm-admin .top-right{width:100%;justify-content:space-between;align-items:center}
+  .hm-admin #nav-login-widget{min-width:0;flex:0 1 auto}
+  .hm-admin #nav-login-widget .nav-logged{padding:0;height:38px;min-width:0}
+  .hm-admin #nav-login-widget .nav-logged span{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hm-admin .top-acciones{flex:0 0 auto;flex-direction:row;align-items:center;gap:10px}
+  .hm-admin .top-acciones .cart-header-btn{height:38px;padding:0 20px}
+  .hm-admin main.tienda{padding-top:8px}
+  .hm-admin .vistas{margin:0 0 8px}
+  .hm-admin .tienda-grid{padding-bottom:8px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -566,6 +621,9 @@ body:has(#cart-panel.abierto) .hm-inst{display:none!important}
   <div class="top-right">
     <div id="nav-login-widget"></div>
     <div class="top-acciones">
+      <!-- Solo modo admin: sustituyen al boton Menu -->
+      <button type="button" class="adm-btn" onclick="_menuCliente('pedidos')">Mis &uacute;ltimos pedidos</button>
+      <button type="button" class="adm-btn" onclick="_menuCliente('salir')">&#8592; Volver al panel</button>
       <div class="menu-wrap">
         <button class="menu-btn" id="menu-btn" type="button" onclick="toggleMenuCliente(event)" aria-label="Menú" aria-haspopup="true" aria-expanded="false" title="Menú"><span class="menu-txt">Men&uacute;</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <div class="menu-cli" id="menu-cli" role="menu">
@@ -589,6 +647,7 @@ body:has(#cart-panel.abierto) .hm-inst{display:none!important}
 </div></nav>
 
 <main class="tienda">
+  <div id="ped-barra" style="display:none"></div>
   <div class="vistas">
     <div class="tabs">
       <button id="btn-hab" class="tab" type="button" onclick="mostrarHabituales()">&#9733; Productos habituales</button>
@@ -680,6 +739,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 // de ese cliente, como si el se hubiera logueado.
 var _adminCli = null, _adminEmail = '', _clienteNomCom = '';
 try{ _adminCli = sessionStorage.getItem('hm_admin_cliente') || null; }catch(e){ _adminCli = null; }
+if(_adminCli) document.documentElement.classList.add('hm-admin');   // cabecera reducida del modo admin en PC
 const sb = _adminCli
   ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { storageKey: 'hm-admin-auth', persistSession: true, autoRefreshToken: true } })
   : supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -748,7 +808,7 @@ async function _cargarCatalogo(esRefresco){
     });
     _csave();
     if(document.getElementById('cart-panel').classList.contains('abierto')) _renderCarrito();
-    pintar(); initMobile();
+    _pintarSinPerderFoco();
   }
   return true;
 }
@@ -965,6 +1025,10 @@ sb.auth.getSession().then(async function(r){
   pintar(); initMobile();
   // Recuperar el carrito guardado (al recargar la pagina no se pierde)
   _cload(); _carritoCargado=true; _csave(); _cbadge(); _cardSyncAll();
+  if(_adminCli){
+    try{ _edit=JSON.parse(sessionStorage.getItem(_editKey())||'null'); }catch(e){ _edit=null; }
+    _cargarPedidosAbiertos();
+  }
   // Pedido repetido desde "Mis ultimos pedidos": se añade al carrito con los precios de hoy
   _importarPedidoRepetido();
   // Si el cliente estaba en el carrito y ha refrescado la pagina, se vuelve a abrir
@@ -972,6 +1036,7 @@ sb.auth.getSession().then(async function(r){
     if(sessionStorage.getItem('hm_carrito_abierto')==='1' && Object.keys(_carrito).length &&
        !document.getElementById('cart-panel').classList.contains('abierto')) abrirCarrito();
   }catch(e){}
+  _hfocoInicial();      // al cargar la pagina con una busqueda puesta, no se mueve el cursor
   // Refrescar catalogo y precios cada 3 minutos sin necesidad de recargar la pagina
   setInterval(function(){ _cargarCatalogo(true); }, 180000);
 });
@@ -989,8 +1054,13 @@ function mostrarLoginWidget(){
 function cerrarSesion(){
   // En modo admin NO se cierra la sesion del administrador: se vuelve al panel
   if(_adminCli){
-    if(Object.keys(_carrito||{}).length && !confirm('Hay productos en el carrito de este cliente sin enviar. Se guardarán por si vuelves a él. ¿Volver al panel?')) return;
-    location.href = 'admin.html';   // el panel reabre la ficha de este cliente
+    var nc=Object.keys(_carrito||{}).length, quien=_clienteCod+' '+(_clienteNomCom||_clienteNombre||'');
+    if(_edit){
+      if(!_editConCambios()) _cerrarEdit();         // lo ha abierto sin cambiar nada: el pedido se queda como estaba
+      else if(!confirm('ATENCI\u00d3N: has cambiado el pedido n\u00ba '+_edit.id+' de '+quien+' y NO has guardado los cambios.\n\nSe quedan aqu\u00ed pendientes por si vuelves a entrar. \u00bfVolver al panel?')) return;
+    }else if(nc && !confirm('ATENCI\u00d3N: el carrito de '+quien+' tiene '+nc+' producto'+(nc===1?'':'s')+' SIN CONFIRMAR.\n\nSe queda guardado por si vuelves a entrar. \u00bfVolver al panel?')) return;
+    try{ sessionStorage.setItem('hm_admin_volver','1'); }catch(e){}
+    location.href = 'admin.html';   // el panel se coloca en este cliente
     return;
   }
   // Cliente: pedir confirmacion antes de cerrar la sesion
@@ -1027,17 +1097,31 @@ function getPrecioTarifa(p){
   if(_tarifa===3)return p.p3||p.precio||'';
   return p.p1||p.precio||'';
 }
-// Extrae la palabra de unidad legible del texto de formato por defecto (ej. "Cajas de 20 docenas" -> "docenas")
-// cogiendo lo que aparece despues del ultimo numero. Si no se puede extraer, usa la unidad monetaria como respaldo.
-function unidadFraccionTexto(p){
-  var texto=p.envase||'';
-  var m=texto.match(/(\d+)\s*([^\d]*)$/);
-  if(m&&m[2]){
-    var palabra=m[2].trim().replace(/\.$/,'');
-    if(palabra) return palabra;
+// Unidad de lo que se vende suelto, sacada del formato: la palabra que va detras del numero de la caja.
+// "Cajas de 12 latas de 950 gr" -> latas; "Cajas de 4 piezas de 800g" -> piezas; "Cajas de 5 kilos 25 piezas" -> piezas.
+// Los gramos y kilos nunca son la unidad: si el formato no dice otra cosa, son piezas. Con cantidad 1, en singular.
+function palabraSuelta(formato, unidad, n) {
+  var re = /\d+(?:[.,]\d+)?\s*([a-z\u00c0-\u00ff][a-z\u00c0-\u00ff ]*)/gi, m, w = '', litros = '';
+  while(!w && (m = re.exec(formato || ''))){
+    var x = m[1].toLowerCase().replace(/\s+de(\s.*)?$/, '').trim();
+    if(/^(g|gr|grs|grm|grms|gramos?|kg|kgs|kilos?|cc|cl|ml)( |$)/.test(x)) continue;
+    if(/^(l|lt|lts|litros?)( |$)/.test(x)){ litros = litros || 'litros'; continue; }
+    w = x;
   }
-  return p.unidad||'';
+  w = w || litros || String(unidad || '').toLowerCase().trim();
+  if(!w || /^(g|gr|kg|kilos?)$/.test(w)) w = 'piezas';
+  var corto = {ud: 'unidades', uds: 'unidades', pz: 'piezas', pzs: 'piezas', bot: 'botellas'};
+  w = corto[w] || w;
+  return w.split(' ').map(function(p, i){
+    if(n !== 1) return i === 0 && /[aeiouk]$/.test(p) ? p + 's' : p;
+    if(/ces$/.test(p)) return p.slice(0, -3) + 'z';
+    if(/dades$/.test(p)) return p.slice(0, -2);
+    if(/ones$/.test(p)) return p.slice(0, -4) + '\u00f3n';
+    if(/ines$/.test(p)) return p.slice(0, -4) + '\u00edn';
+    return p.replace(/s$/, '');
+  }).join(' ');
 }
+function unidadFraccionTexto(p,n){ return palabraSuelta(p.envase,p.unidad,Number(n)); }
 // Devuelve el precio correcto: precio especial del cliente (ofertas) si existe, si no el de su tarifa.
 // En modo fraccion: el precio especial SOLO se aplica si es mayor que el de tarifa
 // (los precios especiales son normalmente descuentos por caja completa, no aplican a fracciones).
@@ -1086,13 +1170,20 @@ function _hayHabituales(){ return !!(_clienteCod && _codigosHabituales().length)
 //   'cod'  codigo ascendente (por defecto)   'cdesc' codigo descendente
 //   'fdesc' fecha, mas reciente arriba       'fasc'  fecha, menos reciente arriba
 var _habOrden='cod';
+// Al cambiar el orden (PC), la lista sube arriba y el cursor va a la cantidad de la primera fila
+function _focoTrasOrdenar(){
+  var c=document.getElementById('catalogo'); if(c && _conRaton()) c.scrollTop=0;
+  _hfocoInicial(true);
+}
 function _ordenFecha(){
   _habOrden = (_habOrden==='fdesc') ? 'fasc' : 'fdesc';
   pintar(); initMobile();
+  _focoTrasOrdenar();
 }
 function _ordenCodigo(){
   _habOrden = (_habOrden==='cod') ? 'cdesc' : 'cod';
   pintar(); initMobile();
+  _focoTrasOrdenar();
 }
 function _cmpCodigo(a,b){
   var na=_codNum(a), nb=_codNum(b);
@@ -1107,28 +1198,29 @@ function _miniHab(p){
 }
 // Fila de la lista de habituales (modo admin). Usa los mismos ids que la tarjeta (qv-, addbtn-)
 // para que el selector de cantidad y el boton Añadir funcionen igual.
-function filaHabitual(p){
+// Con pr (pestaña Promociones) la fila es la de esa promocion: enseña solo su condicion
+function filaHabitual(p,pr){
   var c=CONSUMO[p.codigo]||{};
   var normal=_precioNormal(p,'caja');
   var manual=_precioAdminDe(p,'caja');
-  var promos=_promosDe(p.codigo);
-  return '<tr>'+
+  var promos=pr?[pr]:_promosDe(p.codigo);
+  return '<tr'+(pr?' data-promo=\''+pr.id+'\'':'')+'>'+
     '<td class=\'c-foto\'>'+_miniHab(p)+'</td>'+
     '<td class=\'c-cod\'>'+esc(p.codigo)+'</td>'+
     '<td class=\'c-art\'>'+
       '<b><span class=\'cod-movil\'>'+esc(p.codigo)+' </span>'+esc(p.nombre)+'</b>'+(p.envase?'<small>'+esc(p.envase)+'</small>':'')+
       (promos.length?'<span class=\'promo-mini\'>&#127991; PROMO '+esc(promos.map(function(x){return _textoCondicion(x,p,false);}).join(' \u00b7 '))+'</span>':'')+'</td>'+
     '<td class=\'c-pre\'>'+
-      '<div class=\'pre-edit\'><input type=\'text\' inputmode=\'decimal\' id=\'pa-'+p.codigo+'\' class=\''+(manual!=null?'cambiado':'')+'\' value=\''+_fmt2(manual!=null?manual:normal)+'\' onchange=\'_cambiarPrecioAdmin("'+p.codigo+'",this)\' onfocus=\'this.select()\'>'+
+      '<div class=\'pre-edit\'><input type=\'text\' inputmode=\'decimal\' id=\'pa-'+p.codigo+'\' class=\''+(manual!=null?'cambiado':'')+'\' value=\''+_fmt2(manual!=null?manual:normal)+'\' onchange=\'_cambiarPrecioAdmin("'+p.codigo+'",this)\' onkeydown=\'_hteclaPrecio(event,this)\' onfocus=\'this.select()\'>'+
       (_ofertas[p.codigo]!==undefined?'<span class=\'esp\'>ESP</span>':'')+
       '<span class=\'pre-ud\'>&euro; / '+esc(p.unidad)+'</span></div>'+
       '<div class=\'pre-info\' id=\'pi-'+p.codigo+'\'>'+_infoPrecioAdmin(p)+'</div>'+
     '</td>'+
     '<td class=\'c-buy\'><div class=\'card-buyrow\'>'+
       '<div class=\'card-inqty hab-qty\' id=\'hqb-'+p.codigo+'\'>'+
-        '<button class=\'cqty-btn\' onclick=\'_hstep("'+p.codigo+'",-1)\' aria-label=\'Quitar una caja\'>&minus;</button>'+
-        '<input class=\'hab-cant\' id=\'hq-'+p.codigo+'\' type=\'text\' inputmode=\'decimal\' autocomplete=\'off\' value=\'0\' onfocus=\'this.select()\' onchange=\'_hset("'+p.codigo+'",this)\' onkeydown=\'if(event.key==="Enter")this.blur()\'>'+
-        '<button class=\'cqty-btn\' onclick=\'_hstep("'+p.codigo+'",1)\' aria-label=\'Sumar una caja\'>+</button>'+
+        '<button class=\'cqty-btn\' onclick=\'_hstep("'+p.codigo+'",-1,this)\' aria-label=\'Quitar una caja\'>&minus;</button>'+
+        '<input class=\'hab-cant\' id=\'hq-'+p.codigo+'\' type=\'text\' inputmode=\'decimal\' autocomplete=\'off\' value=\'0\' onfocus=\'this.select()\' onmousedown=\'_hselec(event,this)\' onchange=\'_hset("'+p.codigo+'",this)\' onkeydown=\'_htecla(event,"'+p.codigo+'",this)\'>'+
+        '<button class=\'cqty-btn\' onclick=\'_hstep("'+p.codigo+'",1,this)\' aria-label=\'Sumar una caja\'>+</button>'+
       '</div>'+
     '</div><div class=\'hab-txt\' id=\'hqt-'+p.codigo+'\'></div></td>'+
     '<td class=\'c-hist-movil\'>'+(c.fecha?'\u00dalt. alb. <b>'+esc(_fmtFecha(c.fecha).replace(/\/(\d\d)(\d\d)$/,'/$2'))+'</b>'+
@@ -1155,13 +1247,19 @@ function _cantAdmin(p,qty,modo){
   return {tipo:'kilos', n:qty, uds:qty};
 }
 function _palabraPieza(p,n){
-  if(p.upc>0){ var w=unidadFraccionTexto(p).toLowerCase(); if(w) return w; }
+  if(p.upc>0){ var w=unidadFraccionTexto(p,n); if(w) return w; }
   return n===1?'pieza':'piezas';
+}
+// Productos en los que una caja es una sola pieza ("Piezas de 3 kilos", "Caja de 1 pieza de 4 kg"): se dice pieza, no caja.
+// No vale para los que tienen fraccion, porque su caja trae varias.
+function cajaEsPieza(formato, tieneFraccion){
+  var t = String(formato || '');
+  return !tieneFraccion && (/^\s*(por\s+)?(piezas?|pz)\b(?!.*\bcajas?\b)/i.test(t) || /^\s*cajas?\s+de\s+1\s+(pieza|pz)\b/i.test(t));
 }
 // Texto de la cantidad: "8 piezas", "6,5 kg", "3 cajas"
 function _textoCant(p,qty){
   var c=_cantAdmin(p,qty,'caja');
-  if(!c) return qty>0 ? _fmtNum(qty)+(qty===1?' caja':' cajas') : '';
+  if(!c) return qty>0 ? _fmtNum(qty)+(cajaEsPieza(p.envase,p.fr_uds>1)?(qty===1?' pieza':' piezas'):(qty===1?' caja':' cajas')) : '';
   return c.tipo==='kilos' ? _fmtNum(c.n)+' kg' : _fmtNum(c.n)+' '+_palabraPieza(p,c.n);
 }
 // Comprueba lo que ha escrito el comercial. Devuelve '' si vale, o el motivo.
@@ -1200,9 +1298,19 @@ function _hponer(cod,n){
   _csave(); _cbadge(); _cardSync(cod); _hsync(cod,true);
   if(document.getElementById('cart-panel').classList.contains('abierto')) _renderCarrito();
 }
-function _hstep(cod,d){
+function _hstep(cod,d,el){
   var p=PRODUCTOS.find(function(x){return x.codigo===cod;}); if(!p) return;
   _hponer(cod,_pasoAdmin(p,_hcant(cod),d));
+  _helegirPromo(cod,el);
+}
+// Cantidad puesta en una fila de la pestaña Promociones: se apunta esa promocion en las lineas de sus articulos
+// (solo decide cuando dos promociones con las mismas cajas minimas valen para el mismo articulo)
+function _helegirPromo(cod,el){
+  var tr=el?el.closest('tr[data-promo]'):null, pr=tr?_promoPorId(tr.getAttribute('data-promo')):null;
+  if(!pr || !_carrito[cod]) return;
+  Object.keys(_carrito).forEach(function(k){ var x=_carrito[k]; if((x.modo||'caja')==='caja' && pr.arts[_codNum(x.p.codigo)]!==undefined) x.promo=pr.id; });
+  _csave();
+  if(document.getElementById('cart-panel').classList.contains('abierto')) _renderCarrito();
 }
 function _hset(cod,inp){
   var t=String(inp.value||'').trim().replace(',','.');
@@ -1210,21 +1318,73 @@ function _hset(cod,inp){
   var v=parseFloat(t);
   if(!/^\d*\.?\d*$/.test(t) || isNaN(v) || v<0){
     alert('Cantidad no v\u00e1lida. Ejemplos: 3 = 3 cajas, 0,8 = 8 piezas, 6,50 = 6 kilos y medio');
-    _hsync(cod,true); return;
+    _hsync(cod,true); return false;
   }
   v=_r2(v);
   var p=PRODUCTOS.find(function(x){return x.codigo===cod;}), mal=p?_errorCantAdmin(p,v):'';
-  if(mal){ alert(p.codigo+' '+p.nombre+'\n\n'+mal); _hsync(cod,true); return; }
+  if(mal){ alert(p.codigo+' '+p.nombre+'\n\n'+mal); _hsync(cod,true); return false; }
   _hponer(cod,v);
+  _helegirPromo(cod,inp);
+  return true;
+}
+// TECLADO en la lista de habituales: Enter y flecha abajo pasan a la cantidad del producto siguiente,
+// flecha arriba a la del anterior. Antes de moverse se guarda lo escrito; si no vale, no se mueve.
+function _htecla(e,cod,inp){
+  var d=(e.key==='Enter'||e.key==='ArrowDown')?1:(e.key==='ArrowUp'?-1:0);
+  if(!d) return;
+  e.preventDefault();
+  if(e.repeat && e.key==='Enter') return;
+  if(!_hguardar(cod,inp)){ inp.focus(); inp.select(); return; }
+  var l=[].slice.call(document.querySelectorAll('.hab-lista .hab-cant')), sig=l[l.indexOf(inp)+d];
+  if(sig) _hfoco(sig);
+  else if(e.key==='Enter' && !_conRaton()) inp.blur();     // en el movil, el ultimo Enter cierra el teclado
+  else inp.select();
+}
+// En el PC, Enter (o Tab) en el precio lo guarda y pasa a la cantidad del mismo producto
+function _hteclaPrecio(e,inp){
+  if(!(e.key==='Enter' || (e.key==='Tab' && !e.shiftKey)) || !_conRaton()) return;
+  var c=inp.closest('tr').querySelector('.hab-cant'); if(!c) return;
+  e.preventDefault(); _hfoco(c);
+}
+function _hguardar(cod,inp){
+  return inp.value===_fmtNum(_r2(_hcant(cod))) ? true : _hset(cod,inp)!==false;
+}
+function _hfoco(inp){
+  inp.focus({preventScroll:true}); inp.select();
+  var tr=inp.closest('tr'); if(tr) tr.scrollIntoView({block:'nearest'});
+}
+function _conRaton(){ return !window.matchMedia || window.matchMedia('(hover:hover) and (pointer:fine)').matches; }
+// Al hacer clic en la casilla que ya tiene el cursor se selecciona el numero, para que lo que se escriba lo sustituya (si no, un 2 y un 3 darian 23)
+function _hselec(e,i){ if(document.activeElement===i){ e.preventDefault(); i.select(); } }
+// Al entrar en habituales, promociones o una familia, el cursor va a la cantidad del primer producto (en el movil no, porque abriria el teclado)
+function _hfocoInicial(siempre){
+  if((!siempre && document.getElementById('q').value.trim()) || !_conRaton() || document.getElementById('cart-panel').classList.contains('abierto')) return;
+  var i=document.querySelector('.hab-lista .hab-cant');
+  if(i){ _hsync(i.id.slice(3),true); i.focus({preventScroll:true}); i.select(); }
+}
+// El refresco automatico vuelve a dibujar la lista: se deja el cursor y lo que se estaba escribiendo donde estaban
+function _pintarSinPerderFoco(){
+  var a=document.activeElement, id=(a && /^hq-/.test(a.id)) ? a.id : '', v=id?a.value:'';
+  var cat=document.getElementById('catalogo'), y=cat?cat.scrollTop:0;
+  var pos=id?[].indexOf.call(document.querySelectorAll('[id="'+id+'"]'),a):0;
+  pintar(); initMobile();
+  if(cat) cat.scrollTop=y;
+  var n=id?document.querySelectorAll('[id="'+id+'"]')[pos]:null; if(!n) return;
+  var cod=id.slice(3); _hsync(cod,true);
+  var igual=(n.value===v);
+  n.focus({preventScroll:true});
+  if(!igual){ n.value=v; n.setSelectionRange(v.length,v.length); n.onblur=function(){ if(n.isConnected) _hguardar(cod,n); }; }
 }
 function _hsync(cod,forzar){
-  var inp=document.getElementById('hq-'+cod); if(!inp) return;
-  var n=_hcant(cod);
-  if(forzar || document.activeElement!==inp) inp.value=_fmtNum(_r2(n));
-  var b=document.getElementById('hqb-'+cod); if(b) b.classList.toggle('incart',n>0);
-  var t=document.getElementById('hqt-'+cod);
-  if(t){ var pt=PRODUCTOS.find(function(x){return x.codigo===cod;}); t.textContent=pt?_textoCant(pt,n):''; t.classList.toggle('noCajas',n%1!==0); }
-  var tr=inp.closest('tr'); if(tr) tr.classList.toggle('con-cant',n>0);   // linea con cantidad: toda en verde claro
+  var ins=document.querySelectorAll('[id="hq-'+cod+'"]'); if(!ins.length) return;   // en Promociones el mismo articulo puede salir varias veces
+  var n=_hcant(cod), pt=PRODUCTOS.find(function(x){return x.codigo===cod;}), txt=pt?_textoCant(pt,n):'';
+  ins.forEach(function(inp){
+    if(forzar || document.activeElement!==inp) inp.value=_fmtNum(_r2(n));
+    var tr=inp.closest('tr'); if(!tr) return;
+    tr.querySelector('.hab-qty').classList.toggle('incart',n>0);
+    var t=tr.querySelector('.hab-txt'); t.textContent=txt; t.classList.toggle('noCajas',n%1!==0);
+    tr.classList.toggle('con-cant',n>0);   // linea con cantidad: toda en verde claro
+  });
 }
 // === PRECIO EDITABLE (solo modo admin) ===
 // Se guarda por cliente durante la sesion del navegador y se borra al confirmar el pedido.
@@ -1257,9 +1417,8 @@ function _infoPrecioAdmin(p){
 function _pintarPrecioAdmin(cod){
   var p=PRODUCTOS.find(function(x){return x.codigo===cod;}); if(!p) return;
   var m=_precioAdminDe(p,'caja');
-  var inp=document.getElementById('pa-'+cod);
-  if(inp){ inp.value=_fmt2(m!=null?m:_precioNormal(p,'caja')); inp.classList.toggle('cambiado',m!=null); }
-  var pi=document.getElementById('pi-'+cod); if(pi) pi.innerHTML=_infoPrecioAdmin(p);
+  document.querySelectorAll('[id="pa-'+cod+'"]').forEach(function(inp){ inp.value=_fmt2(m!=null?m:_precioNormal(p,'caja')); inp.classList.toggle('cambiado',m!=null); });
+  document.querySelectorAll('[id="pi-'+cod+'"]').forEach(function(pi){ pi.innerHTML=_infoPrecioAdmin(p); });
   if(document.getElementById('cart-panel').classList.contains('abierto')) _renderCarrito();
 }
 function _cambiarPrecioAdmin(cod,inp){
@@ -1292,6 +1451,7 @@ function _cambiarVista(v){
   _activarVista(v);
   pintar(); initMobile();
   var c=document.getElementById('catalogo'); if(c)c.scrollTop=0;
+  _hfocoInicial(true);
 }
 function mostrarHabituales(){
    // Los habituales van por CODIGO de cliente (no por email: hay clientes sin email)
@@ -1333,7 +1493,7 @@ function tarjeta(p){
         '<button class=\'card-addbtn\' id=\'addbtn-'+p.codigo+'\' onclick=\'_cadd("'+p.codigo+'")\'>Añadir</button>'+
       '</div>'+
       (p.envase?'<div class=\'card-buy-envase modo-linea seleccionado\' id=\'env-'+p.codigo+'\' onclick=\'_setModo("'+p.codigo+'","caja")\'>'+esc(p.envase)+'</div>':'')+
-      (p.fr_uds>1?'<div class=\'card-buy-fraccion modo-linea\' id=\'frac-'+p.codigo+'\' onclick=\'_setModo("'+p.codigo+'","fraccion")\'>Fracci\u00f3n: '+esc(p.fr_min)+' '+esc(unidadFraccionTexto(p))+'</div>':'')+
+      (p.fr_uds>1?'<div class=\'card-buy-fraccion modo-linea\' id=\'frac-'+p.codigo+'\' onclick=\'_setModo("'+p.codigo+'","fraccion")\'>Fracci\u00f3n: '+esc(p.fr_min)+' '+esc(unidadFraccionTexto(p,p.fr_min))+'</div>':'')+
     '</div>'+
     '</div></article>';
 }
@@ -1432,6 +1592,33 @@ function _promoSync(cod){
     else { b.classList.remove('added'); b.innerHTML='Añadir'; }
   });
 }
+// === FORMULARIO EN LISTA DEL MODO ADMIN: el mismo en habituales, busqueda, promociones y familias ===
+// Por defecto codigo ascendente; pulsando CODIGO o FECHA se cambia el orden
+function _ordenarAdmin(l){
+  l=l.slice().sort(function(a,b){return _cmpCodigo(a.codigo,b.codigo);});
+  if(_habOrden==='cdesc') l.reverse();
+  if(_habOrden==='fdesc' || _habOrden==='fasc'){
+    l.sort(function(a,b){
+      var fa=(CONSUMO[a.codigo]||{}).fecha||'', fb=(CONSUMO[b.codigo]||{}).fecha||'';
+      if(!fa!==!fb) return fa?-1:1;                      // sin fecha, siempre al final
+      if(fa===fb) return _cmpCodigo(a.codigo,b.codigo);
+      return _habOrden==='fdesc' ? (fa<fb?1:-1) : (fa<fb?-1:1);
+    });
+  }
+  return l;
+}
+function _tablaAdmin(filas){
+  var flecha=_habOrden==='fdesc'?' &#9660;':(_habOrden==='fasc'?' &#9650;':' &#8661;');
+  var thFecha='<th class=\'c-hist c-fech c-ord\' onclick=\'_ordenFecha()\' title=\'Ordenar por fecha de la \u00faltima compra\'>Fecha'+flecha+'</th>';
+  var flechaCod=_habOrden==='cod'?' &#9650;':(_habOrden==='cdesc'?' &#9660;':' &#8661;');
+  var tCod='title=\'Ordenar por c\u00f3digo de art\u00edculo\' onclick=\'_ordenCodigo()\'';
+  return '<div class=\'hab-lista-wrap\'><table class=\'hab-lista\'><thead><tr>'+
+    '<th class=\'c-foto\'>Foto</th><th class=\'c-cod c-ord\' '+tCod+'>C\u00f3digo'+flechaCod+'</th><th class=\'c-arth c-ord-movil\' '+tCod+'>Art\u00edculo<span class=\'flecha-movil\'>'+flechaCod+'</span></th><th class=\'c-preh\'>Precio</th><th class=\'c-buyh\'>Cantidad</th>'+
+    thFecha+'<th class=\'c-hist\' style=\'text-align:right\'>Unid. \u00falt.</th><th class=\'c-hist\' style=\'text-align:right\'>\u00dalt. precio</th>'+
+    '</tr></thead><tbody>'+filas+'</tbody></table></div>';
+}
+// Fila de titulo dentro de la lista (nombre de la familia o datos de la promocion)
+function _filaTitulo(cl,h){ return '<tr class=\'sep '+cl+'\'><td colspan=\'8\'>'+h+'</td></tr>'; }
 function pintar(){
   _guardarFiltrosURL();
   var q=(document.getElementById('q').value||'').toLowerCase().trim();
@@ -1451,7 +1638,7 @@ function pintar(){
     var hb=[];
     if(aprox) hb.push('<p class=\'hint\'>Mostrando resultados parecidos a <b>'+esc(q)+'</b>.</p>');
     else hb.push('<p class=\'busca-info\'>'+lista.length+' resultado'+(lista.length==1?'':'s')+' en todo el cat\u00e1logo</p>');
-    hb.push('<div class=\'grid\'>'+lista.map(tarjeta).join('')+'</div>');
+    hb.push(_adminCli ? _tablaAdmin(_ordenarAdmin(lista).map(function(p){return filaHabitual(p);}).join('')) : '<div class=\'grid\'>'+lista.map(tarjeta).join('')+'</div>');
     cont.innerHTML=hb.join(''); cont.scrollTop=0; return;
   }
 
@@ -1461,26 +1648,7 @@ function pintar(){
     var lh=PRODUCTOS.filter(function(p){return codigos.indexOf(p.codigo)>=0;});
     if(!lh.length){cont.innerHTML='<p class=\'vacio\'>No hay productos habituales en el catalogo actual.</p>';cont.scrollTop=0;return;}
     if(_adminCli){
-      // Modo admin: por defecto codigo ascendente; pulsando CODIGO o FECHA se cambia el orden
-      lh.sort(function(a,b){return _cmpCodigo(a.codigo,b.codigo);});
-      if(_habOrden==='cdesc') lh.reverse();
-      if(_habOrden==='fdesc' || _habOrden==='fasc'){
-        lh.sort(function(a,b){
-          var fa=(CONSUMO[a.codigo]||{}).fecha||'', fb=(CONSUMO[b.codigo]||{}).fecha||'';
-          if(!fa!==!fb) return fa?-1:1;                      // sin fecha, siempre al final
-          if(fa===fb) return _cmpCodigo(a.codigo,b.codigo);
-          return _habOrden==='fdesc' ? (fa<fb?1:-1) : (fa<fb?-1:1);
-        });
-      }
-      var flecha=_habOrden==='fdesc'?' &#9660;':(_habOrden==='fasc'?' &#9650;':' &#8661;');
-      var thFecha='<th class=\'c-hist c-fech c-ord\' onclick=\'_ordenFecha()\' title=\'Ordenar por fecha de la \u00faltima compra\'>Fecha'+flecha+'</th>';
-      var flechaCod=_habOrden==='cod'?' &#9650;':(_habOrden==='cdesc'?' &#9660;':' &#8661;');
-      var tCod='title=\'Ordenar por c\u00f3digo de art\u00edculo\' onclick=\'_ordenCodigo()\'';
-      cont.innerHTML='<h2 class=\'fam-tit\'>Productos habituales <small>('+lh.length+')</small></h2>'+
-        '<div class=\'hab-lista-wrap\'><table class=\'hab-lista\'><thead><tr>'+
-        '<th class=\'c-foto\'>Foto</th><th class=\'c-cod c-ord\' '+tCod+'>C\u00f3digo'+flechaCod+'</th><th class=\'c-arth c-ord-movil\' '+tCod+'>Art\u00edculo<span class=\'flecha-movil\'>'+flechaCod+'</span></th><th class=\'c-preh\'>Precio</th><th class=\'c-buyh\'>Cantidad</th>'+
-        thFecha+'<th class=\'c-hist\' style=\'text-align:right\'>Unid. \u00falt.</th><th class=\'c-hist\' style=\'text-align:right\'>\u00dalt. precio</th>'+
-        '</tr></thead><tbody>'+lh.map(filaHabitual).join('')+'</tbody></table></div>';
+      cont.innerHTML='<h2 class=\'fam-tit tit-hab-admin\'>Productos habituales <small>('+lh.length+')</small></h2>'+_tablaAdmin(_ordenarAdmin(lh).map(function(p){return filaHabitual(p);}).join(''));
       cont.scrollTop=0; return;
     }
     cont.innerHTML='<h2 class=\'fam-tit fam-tit-hab\'>Mis productos habituales <small>('+lh.length+')</small></h2><div class=\'grid\'>'+lh.map(tarjeta).join('')+'</div>';
@@ -1501,8 +1669,13 @@ function pintar(){
       hp.push('<div class=\'promo-head\'><h2>&#127991; '+esc(tit)+'</h2><ul>'+
         '<li>'+esc(_textoCondicion(pr,prods[0],true))+'</li>'+
         (sumar?'<li>Se suman las cajas de todas las variedades de esta promoci\u00f3n.</li>':'')+
-        (unArticulo?'<li>Ya tienes puestas las '+_fmtNum(pr.min)+' cajas: solo pulsa <b>A\u00f1adir</b>.</li>':'')+
+        (unArticulo&&!_adminCli?'<li>Ya tienes puestas las '+_fmtNum(pr.min)+' cajas: solo pulsa <b>A\u00f1adir</b>.</li>':'')+
+        (_adminCli&&pr.regaloCajas>0&&pr.regaloCod!==null&&pr.auto?'<li>El regalo se a\u00f1ade solo al carrito.</li>':'')+
         '</ul>'+(pr.hasta?'<p class=\'promo-vig\'>V\u00e1lida hasta el '+_fmtFecha(pr.hasta)+'</p>':'')+'</div>');
+      if(_adminCli){
+        hp.push(_filaTitulo('sep-promo',hp.pop())+_ordenarAdmin(prods).map(function(p){return filaHabitual(p,pr);}).join(''));
+        return;
+      }
       var cards;
       if(unArticulo){
         cards=[tarjetaPromo(pr,prods[0])];
@@ -1513,7 +1686,7 @@ function pintar(){
       if(pr.regaloCajas>0 && pr.regaloCod!==null) cards.push(tarjetaRegalo(pr));
       hp.push('<div class=\'grid\'>'+cards.join('')+'</div>');
     });
-    cont.innerHTML=hp.length?hp.join(''):'<p class=\'vacio\'>Los art\u00edculos de las promociones no est\u00e1n en el cat\u00e1logo web.</p>';
+    cont.innerHTML=hp.length?(_adminCli?_tablaAdmin(hp.join('')):hp.join('')):'<p class=\'vacio\'>Los art\u00edculos de las promociones no est\u00e1n en el cat\u00e1logo web.</p>';
     _promoSync();
     cont.scrollTop=0; return;
   }
@@ -1526,6 +1699,12 @@ function pintar(){
   Object.keys(fams).forEach(function(f){if(orden.indexOf(f)<0)orden.push(f);});
   if(orden.length===0){cont.innerHTML='<p class=\'vacio\'>No hay productos que coincidan.</p>';return;}
   var h=[];
+  if(_adminCli){
+    cont.innerHTML=_tablaAdmin(orden.map(function(f){
+      return _filaTitulo('sep-fam',esc(f)+' <small>('+fams[f].length+')</small>')+_ordenarAdmin(fams[f]).map(function(p){return filaHabitual(p);}).join('');
+    }).join(''));
+    return;
+  }
   orden.forEach(function(f){
     h.push('<h2 class=\'fam-tit\'>'+esc(f)+' <small>('+fams[f].length+')</small></h2>');
     h.push('<div class=\'grid\'>'+fams[f].map(tarjeta).join('')+'</div>');
@@ -1562,6 +1741,10 @@ document.getElementById('q').addEventListener('input',function(){pintar(); initM
     window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
   }
   qi.addEventListener('keydown',function(e){
+    // Comercial en el PC: Enter o flecha abajo pasan a la cantidad del primer resultado
+    if(_adminCli && _conRaton() && (e.key==='Enter'||e.key==='ArrowDown')){
+      var c1=document.querySelector('.hab-lista .hab-cant'); if(c1){ e.preventDefault(); _hfoco(c1); return; }
+    }
     if(e.key!=='Enter') return;
     e.preventDefault();
     if(!esMovil()) return;
@@ -1575,6 +1758,7 @@ document.getElementById('fam-list').addEventListener('click',function(e){
   _resetHab();
   this.querySelectorAll('a').forEach(function(x){x.classList.remove('activo');});
   a.classList.add('activo'); pintar(); initMobile(); var c=document.getElementById('catalogo'); if(c)c.scrollTop=0;
+  _hfocoInicial(true);
 });
 // === CATEGORIAS DEL PIE: filtran la familia en la misma pagina (como el menu de familias)
 // y suben la pantalla hasta los resultados, sin recargar ===
@@ -1589,6 +1773,7 @@ function _irAFamilia(fam){
   var dest=document.querySelector('.vistas')||c;
   var y=dest.getBoundingClientRect().top+window.pageYOffset-6;
   window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+  _hfocoInicial(true);
 }
 document.addEventListener('click',function(e){
   var a=e.target.closest ? e.target.closest('.pie-cats a') : null; if(!a) return;
@@ -2002,7 +2187,7 @@ function _renderCarrito(){
     var _pm=_precioAdminDe(p,modo);
     var _pa=_pm!=null?null:_promoAplicada(p,modo);
     var detalle=_pm!=null ? ('<span class="cart-promo" style="color:#8a5a00">PRECIO MANUAL '+pr.toFixed(2).replace('.',',')+'€/'+esc(p.unidad)+'</span>') : _pa ? ('<span class="cart-promo">PROMO '+pr.toFixed(2).replace('.',',')+'€/'+esc(p.unidad)+'</span>') : (pr.toFixed(2).replace('.',',')+'€/'+esc(p.unidad));
-    var envaseTxt=(modo==='fraccion')?('Fracci\u00f3n: '+item.qty+' '+esc(unidadFraccionTexto(p))):esc(p.envase||'');
+    var envaseTxt=(modo==='fraccion')?('Fracci\u00f3n: '+item.qty+' '+esc(unidadFraccionTexto(p,item.qty))):esc(p.envase||'');
     if(_cantAdmin(p,item.qty,modo)) envaseTxt='<b class="cart-cant">'+esc(_textoCant(p,item.qty))+'</b>';
     html+='<div class="cart-grupo" data-key="'+esc(key)+'"><div class="cart-item'+(mover?' con-asa':'')+'">'+
       (mover?'<span class="cart-mover" title="Arrastra para mover la l\u00ednea" aria-label="Mover l\u00ednea">&#10303;</span>':'')+img+
@@ -2039,8 +2224,116 @@ function _fmtPct(v){ return (v%1 ? v.toFixed(2) : String(v)).replace('.',','); }
 
 function vaciarCarrito(){
   _carrito={};_ordenCarrito=null;_csave();_cbadge();_renderCarrito();_cardSyncAll();
+  document.querySelectorAll('[id^="hq-"]').forEach(function(i){_hsync(i.id.slice(3),true);});   // tambien la casilla que tiene el cursor
 }
 
+/* ===== PEDIDOS SIN DESCARGAR (solo modo admin) =====
+   Mientras el PC no se ha descargado un pedido web, se puede abrir, cambiar y volver a guardar con el mismo numero.
+   Al abrirlo, sus lineas pasan al carrito. Supabase comprueba otra vez al guardar que siga sin descargar. */
+var _pedAbiertos=[], _edit=null;      // _edit = {id, fecha, version, firma, cerrado}
+function _editKey(){ return 'hm_edit_admin_'+(_adminCli||''); }
+function _guardarEdit(){ try{ if(_edit) sessionStorage.setItem(_editKey(),JSON.stringify(_edit)); else sessionStorage.removeItem(_editKey()); }catch(e){} }
+function _firmaCarrito(){
+  return JSON.stringify([_keysOrdenadas().map(function(k){ return [k,_carrito[k].qty]; }), Object.keys(_precioAdmin).sort().map(function(k){ return [k,_precioAdmin[k]]; }), _getFechaManual()||'']);
+}
+function _editConCambios(){ return !!_edit && _firmaCarrito()!==_edit.firma; }
+function _txtConfirmar(){ return _edit ? '\u2713 Guardar cambios del pedido' : '\u2713 Confirmar Pedido'; }
+function _horaPed(iso){
+  var d=new Date(iso), h=new Date(), dd=function(n){ return ('0'+n).slice(-2); };
+  return (d.toDateString()===h.toDateString() ? 'de hoy' : 'del '+dd(d.getDate())+'/'+dd(d.getMonth()+1))+' a las '+dd(d.getHours())+':'+dd(d.getMinutes());
+}
+function _lineasPed(p){ var l=p.lineas; if(typeof l==='string'){ try{ l=JSON.parse(l); }catch(e){ l=[]; } } return Array.isArray(l)?l:[]; }
+async function _cargarPedidosAbiertos(){
+  if(!_adminCli) return false;
+  var r=await sb.rpc('pedidos_abiertos_admin',{p_cliente:_clienteCod});
+  if(r.error){ console.warn('pedidos_abiertos_admin',r.error); return false; }
+  _pedAbiertos=r.data||[];
+  if(_edit){
+    var p=_pedAbiertos.find(function(x){ return x.id===_edit.id; });
+    _edit.cerrado=!(p && p.abierto); _guardarEdit();
+  }
+  _pintarBarraPedido();
+  return true;
+}
+function _pintarBarraPedido(){
+  var el=document.getElementById('ped-barra'); if(!el) return;
+  var h='';
+  if(_edit){
+    h='<div class="ped-fila '+(_edit.cerrado?'mal':'edit')+'"><span>'+(_edit.cerrado
+        ? '<b>El pedido n\u00ba '+_edit.id+' ya se ha descargado en el PC.</b> Estos cambios no se pueden guardar: hay que hacerlos en LogiWin.'
+        : '<b>Est\u00e1s modificando el pedido n\u00ba '+_edit.id+'</b> '+_horaPed(_edit.fecha)+'. Al terminar, pulsa Guardar cambios en el carrito.')+
+      '</span><button type="button" onclick="_descartarEdit()">Descartar cambios</button></div>';
+  }else{
+    h=_pedAbiertos.map(function(p){
+      var n=_lineasPed(p).filter(function(l){ return !l.regalo; }).length;
+      return p.abierto
+        ? '<div class="ped-fila"><span><b>Ya tiene el pedido n\u00ba '+p.id+'</b> '+_horaPed(p.fecha)+', '+n+' producto'+(n===1?'':'s')+', sin descargar en el PC.</span><button type="button" onclick="_modificarPedido('+p.id+')">Modificar o a\u00f1adir</button></div>'
+        : '<div class="ped-fila gris"><span>El pedido n\u00ba '+p.id+' '+_horaPed(p.fecha)+' ya est\u00e1 descargado en el PC. Lo que pongas ahora ir\u00e1 en un pedido nuevo.</span></div>';
+    }).join('');
+  }
+  el.innerHTML=h; el.style.display=h?'block':'none';
+  var b=document.getElementById('btn-confirmar-pedido'); if(b && !b.disabled) b.textContent=_txtConfirmar();
+}
+// Pasa una linea guardada a como la escribe el comercial: {key, qty, modo}
+function _lineaACarrito(l,p,usadas){
+  var n=Number(l.cajas)||0;
+  if(l.modo!=='fraccion') return {key:p.codigo, qty:n, modo:'caja'};
+  // piezas sueltas: 0,4 = 4 piezas (o 0,5 = media caja), si se puede escribir asi y no hay ya cajas de ese articulo
+  var q=(p.upc>0 && p.fr_min>=10) ? _r2(n/(p.fr_uds>1?p.fr_uds:p.upc)) : (n<10 ? n/10 : 0), c=q>0&&q<1 ? _cantAdmin(p,q,'caja') : null;
+  if(!usadas[p.codigo] && c && c.tipo==='piezas' && c.n===n) return {key:p.codigo, qty:q, modo:'caja'};
+  return {key:p.codigo+'#F', qty:n, modo:'fraccion'};
+}
+async function _modificarPedido(id){
+  var extra=_carrito, nx=Object.keys(extra).length, preExtra=_precioAdmin;
+  if(nx && !confirm('En el carrito hay '+nx+' producto'+(nx===1?'':'s')+' sin confirmar.\nSe a\u00f1adir\u00e1'+(nx===1?'':'n')+' al pedido n\u00ba '+id+'. \u00bfContinuar?')) return;
+  if(!await _cargarPedidosAbiertos()){ alert('No se ha podido leer el pedido. Int\u00e9ntalo otra vez.'); return; }
+  var ped=_pedAbiertos.find(function(x){ return x.id===id; });
+  if(!ped || !ped.abierto){ alert('El pedido n\u00ba '+id+' ya se ha descargado en el PC. Los cambios hay que hacerlos en LogiWin.'); return; }
+  var lineas=_lineasPed(ped).filter(function(l){ return !l.regalo; }), faltan=[], usadas={}, prods=[];
+  lineas.forEach(function(l){
+    var p=PRODUCTOS.find(function(x){ return x.codigo===String(l.codigo); });
+    if(!p){ faltan.push(l.codigo+' '+l.nombre); return; }
+    if(l.modo!=='fraccion') usadas[p.codigo]=true;
+    prods.push({l:l,p:p});
+  });
+  if(faltan.length && !confirm('Estos productos del pedido ya no est\u00e1n en la web y se quitar\u00e1n si guardas cambios:\n\n'+faltan.join('\n')+'\n\n\u00bfAbrir el pedido de todas formas?')) return;
+  _carrito={}; _precioAdmin={}; _ordenCarrito=[];
+  var rec={};
+  prods.forEach(function(x){
+    var c=_lineaACarrito(x.l,x.p,usadas);
+    if(_carrito[c.key]) _carrito[c.key].qty=_r2(_carrito[c.key].qty+c.qty);
+    else{ _carrito[c.key]={p:x.p,qty:c.qty,modo:c.modo}; _ordenCarrito.push(c.key); }
+    var pr=PROMOS.find(function(y){ return x.l.promo && y.nombre===x.l.promo; }); if(pr) _carrito[c.key].promo=pr.id;
+    rec[c.key]={pr:parseFloat(String(x.l.precio_ud).replace(',','.')), man:!!x.l.precio_manual};
+  });
+  // Se respetan los precios con los que se hizo el pedido: si hoy saldria otro, queda puesto a mano
+  Object.keys(rec).forEach(function(k){
+    var it=_carrito[k], r=rec[k]; if(it.modo!=='caja' || isNaN(r.pr)) return;
+    if(r.man || Math.abs(_r2(_precioNum(it.p,'caja'))-r.pr)>0.0049) _precioAdmin[it.p.codigo]=r.pr;
+  });
+  _setFechaManual(ped.fecha_servicio ? String(ped.fecha_servicio).slice(0,10) : null);
+  _edit={id:ped.id, fecha:ped.fecha, version:ped.version||null, cerrado:false, firma:''};
+  _edit.firma=_firmaCarrito();
+  // Lo que ya estaba en el carrito se suma al pedido
+  var dudas=[];
+  Object.keys(extra).forEach(function(k){
+    var e=extra[k], y=_carrito[k];
+    if(!y){ _carrito[k]=e; if(e.modo!=='fraccion' && preExtra[e.p.codigo]!=null) _precioAdmin[e.p.codigo]=preExtra[e.p.codigo]; return; }
+    var t=_r2(y.qty+e.qty), igual=(y.qty%1===0&&e.qty%1===0)||(y.qty>1&&e.qty>1&&y.qty%1!==0&&e.qty%1!==0)||(y.qty<1&&e.qty<1&&t<1);
+    if(igual) y.qty=t; else dudas.push(e.p.codigo+' '+e.p.nombre+': en el pedido '+_textoCant(e.p,y.qty)+', en el carrito '+_textoCant(e.p,e.qty));
+  });
+  _guardarEdit(); _guardarPreciosAdmin(); _csave(); _cbadge();
+  pintar(); initMobile(); _cardSyncAll(); _renderCarrito(); _pintarBarraPedido();
+  if(dudas.length) alert('Estos productos no se han podido sumar y se quedan como estaban en el pedido. C\u00e1mbialos a mano:\n\n'+dudas.join('\n'));
+  _hfocoInicial(true);
+}
+function _cerrarEdit(){ _edit=null; _guardarEdit(); _setFechaManual(null); _borrarPreciosAdmin(); vaciarCarrito(); }
+function _descartarEdit(){
+  if(!_edit) return;
+  if(_editConCambios() && !confirm('Se perder\u00e1n los cambios que has hecho. El pedido n\u00ba '+_edit.id+' se queda como estaba. \u00bfDescartarlos?')) return;
+  _cerrarEdit(); cerrarCarrito(); pintar(); initMobile();
+  _cargarPedidosAbiertos();
+}
 async function enviarPedido(){
   // El pedido se graba en el orden del carrito: por codigo ascendente, salvo las lineas
   // movidas a mano en modo admin. Cada regalo va justo debajo del producto que lo genera.
@@ -2048,7 +2341,15 @@ async function enviarPedido(){
   if(!keys.length){alert('El carrito está vacío.');return;}
 
   var btn=document.getElementById('btn-confirmar-pedido');
-  btn.disabled=true; btn.textContent='Enviando...';
+  btn.disabled=true; btn.textContent=_edit?'Guardando...':'Enviando...';
+  if(_adminCli && !_edit){
+    // Si el cliente ya tiene un pedido sin descargar, avisar antes de crear otro
+    await _cargarPedidosAbiertos();
+    var yaHay=_pedAbiertos.find(function(x){ return x.abierto; });
+    if(yaHay && !confirm('Este cliente ya tiene el pedido n\u00ba '+yaHay.id+' '+_horaPed(yaHay.fecha)+', sin descargar en el PC.\n\nAceptar: crear OTRO pedido aparte.\nCancelar: volver. Para juntarlo todo, pulsa \u00abModificar o a\u00f1adir\u00bb arriba.')){
+      btn.disabled=false; btn.textContent=_txtConfirmar(); cerrarCarrito(); return;
+    }
+  }
 
   var lineas=[]; var total=0;
   var _regP=_regalosPorLinea(keys);
@@ -2064,7 +2365,7 @@ async function enviarPedido(){
     lineas.push({
       codigo: p.codigo,
       nombre: p.nombre,
-      envase: kilos ? ('KILOS: '+_fmtNum(item.qty)+' kg aprox.') : piezas ? ('Fracción: '+_textoCant(p,item.qty)) : modo==='fraccion' ? ('Fracción: '+item.qty+' '+unidadFraccionTexto(p)) : (p.envase||''),
+      envase: kilos ? ('KILOS: '+_fmtNum(item.qty)+' kg aprox.') : piezas ? ('Fracción: '+_textoCant(p,item.qty)) : modo==='fraccion' ? ('Fracción: '+item.qty+' '+unidadFraccionTexto(p,item.qty)) : (p.envase||''),
       cajas: piezas ? ca.n : item.qty,
       uds_caja: suelto ? 0 : (p.upc||0),
       peso_medio: suelto ? 0 : (kilos ? 1 : (p.peso||0)),
@@ -2102,12 +2403,24 @@ async function enviarPedido(){
     if(fechaServicio) filaPedido.fecha_servicio = fechaServicio;
     // En modo admin se guarda quien ha hecho el pedido en nombre del cliente
     if(_adminCli) filaPedido.creado_por = _adminEmail;
-    var ins=await sb.from('pedidos').insert(filaPedido).select('id').single();
+    var modificado=_edit ? _edit.id : null, pedido_id;
+    if(modificado){
+      var mod=await sb.rpc('modificar_pedido_admin',{p_id:modificado, p_lineas:lineas, p_total:Math.round(total*10000)/10000, p_fecha_servicio:fechaServicio||null, p_version:_edit.version});
+      if(mod.error){
+        alert('NO se han guardado los cambios del pedido n\u00ba '+modificado+'.\n\n'+mod.error.message+'.');
+        await _cargarPedidosAbiertos();
+        btn.disabled=false; btn.textContent=_txtConfirmar();
+        return;
+      }
+      pedido_id=modificado; _edit=null; _guardarEdit();
+    }else{
+      var ins=await sb.from('pedidos').insert(filaPedido).select('id').single();
+      if(ins.error) throw new Error(ins.error.message);
+      pedido_id=ins.data.id;
+    }
 
-    if(ins.error) throw new Error(ins.error.message);
-    var pedido_id=ins.data.id;
-
-    // 2. Llamar a la Edge Function para enviar emails
+    // 2. Llamar a la Edge Function para enviar emails. En modo admin NO se envia ninguno, ni al cliente ni a la empresa
+    if(!_adminCli){
     var sess=await sb.auth.getSession();
     var token=sess.data.session.access_token;
     var res=await fetch(
@@ -2131,22 +2444,13 @@ async function enviarPedido(){
           total_con_descuento: (total-impDtoP).toFixed(2).replace('.',','),
           fecha_servicio: fechaServicio || '',
           fecha_servicio_texto: fechaServicio ? _textoFecha(fechaServicio) : '',
-          creado_por: _adminCli ? _adminEmail : ''
+          creado_por: ''
         })
       }
     );
     if(!res.ok){
-      if(_adminCli){
-        // El pedido YA esta guardado en Supabase: no se debe repetir aunque falle el email
-        _setFechaManual(null);
-        _borrarPreciosAdmin();
-        vaciarCarrito();
-        cerrarCarrito();
-        alert('Pedido GUARDADO (nº '+pedido_id+') para el cliente '+_clienteCod+', pero no se pudo enviar el email de confirmación.\nNo lo vuelvas a enviar.');
-        btn.disabled=false; btn.textContent='✓ Confirmar Pedido';
-        return;
-      }
       throw new Error('Error al enviar emails');
+    }
     }
 
     // 3. Vaciar carrito y mostrar confirmación
@@ -2158,16 +2462,17 @@ async function enviarPedido(){
     aviso.style.cssText='position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#1a7a4a;color:#fff;padding:18px 32px;border-radius:10px;font-size:15px;font-weight:600;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.2);text-align:center;max-width:90%';
     var txtServicio = fechaServicio ? (' Entrega prevista: '+_textoFecha(fechaServicio)+'.') : '';
     aviso.textContent=_adminCli
-      ? ('\u2713 Pedido confirmado para '+_clienteCod+' \u00b7 '+(_clienteNomCom||_clienteNombre)+'.'+txtServicio)
+      ? ('\u2713 Pedido n\u00ba '+pedido_id+(modificado?' modificado':' confirmado')+' para '+_clienteCod+' \u00b7 '+(_clienteNomCom||_clienteNombre)+'.'+txtServicio)
       : ('\u2713 Pedido confirmado.'+txtServicio+' Recibirás un email con el resumen.');
     document.body.appendChild(aviso);
     setTimeout(function(){aviso.remove();},6000);
+    if(_adminCli) _cargarPedidosAbiertos();
 
   } catch(e) {
     alert('Error al confirmar el pedido: '+e.message+'\nInt\u00e9ntalo de nuevo o ll\u00e1manos al 927 415 311.');
   }
 
-  btn.disabled=false; btn.textContent='\u2713 Confirmar Pedido';
+  btn.disabled=false; btn.textContent=_txtConfirmar();
 }
 
 /* ===== ARRASTRAR LINEAS DEL CARRITO (modo admin) =====
