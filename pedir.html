@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d0190">
+<title>Haz tu pedido - Huevos Mateos</title>
+<meta property="og:title" content="Haz tu pedido - Huevos Mateos">
+<meta property="og:description" content="Tus productos de siempre. Pon las cajas y confirma.">
+<link rel="icon" href="assets/icono-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0d0190;--azul2:#1b16c9;--yema:#f5b301;--txt:#1d1d27;--gris:#5d5d6b;--linea:#e2e2ec;--bg:#fafafb;--verde:#1a7a4a}
+*{box-sizing:border-box}
+html{scroll-padding-bottom:110px}
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;color:var(--txt);background:#fff;line-height:1.45;font-size:16px;-webkit-text-size-adjust:100%}
+button,input{font-family:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--yema);outline-offset:2px}
+.caja{max-width:640px;margin:0 auto;padding:0 14px}
+.cab{border-bottom:1px solid var(--linea)}
+.cab .caja{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px}
+.cab img{height:52px;width:auto;display:block}
+.llamar{color:var(--azul);font-weight:700;text-decoration:none;border:2px solid var(--azul);border-radius:9px;padding:9px 12px;font-size:15px;white-space:nowrap}
+h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:600;color:var(--azul);line-height:1.15;margin:0}
+h1{font-size:25px;overflow-wrap:anywhere}
+.intro{padding:16px 0 12px}
+.intro p{margin:6px 0 0;color:var(--gris)}
+.intro b{color:var(--txt)}
+.nota{background:#fff8e1;border:1px solid #f5d77a;color:#5a4300;border-radius:9px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.sep{font-size:14px;font-weight:700;color:var(--gris);background:var(--bg);border-top:1px solid var(--linea);padding:12px 0 8px;margin:0}
+.fila{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:11px;padding:13px 0;border-top:1px solid var(--linea);align-items:center}
+.fila.con{background:#effaf2;box-shadow:-14px 0 0 #effaf2,14px 0 0 #effaf2}
+.foto{width:56px;height:56px;border-radius:8px;background:var(--bg);border:1px solid var(--linea);overflow:hidden;align-self:start}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.nom{font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.env{color:var(--gris);font-size:13.5px}
+.pre{color:var(--azul);font-weight:700;font-size:16px;margin-top:2px}
+.pre small{font-weight:500;color:var(--gris);font-size:13px}
+.ult{font-size:14px;margin-top:2px}
+.cant{text-align:center}
+.paso{display:flex;align-items:center;border:1px solid #c9c9dc;border-radius:10px;background:#fff}
+.paso button{width:42px;height:46px;border:0;background:none;color:var(--azul);font-size:25px;font-weight:700;line-height:1;padding:0;touch-action:manipulation}
+.paso input{width:42px;height:38px;border:0;text-align:center;font-size:19px;font-weight:700;color:var(--txt);background:none;padding:0}
+.con .paso{border-color:var(--verde)}
+.con .paso input{color:var(--verde)}
+.uni{font-size:13px;color:var(--gris);margin-top:2px;max-width:128px;overflow-wrap:anywhere}
+.extra{grid-column:2 / -1;margin-top:6px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.promo{font-size:13.5px;font-weight:700;color:#7a5200;background:#fff4d1;border-radius:6px;padding:4px 8px}
+.modos{display:flex;flex-wrap:wrap;gap:6px}
+.modos button{border:1px solid #c9c9dc;background:#fff;border-radius:8px;padding:8px 11px;font-size:13.5px;font-weight:700;color:var(--gris)}
+.modos button[aria-pressed=true]{border-color:var(--azul);color:var(--azul);background:#eef0ff}
+.btn{display:block;width:100%;border-radius:10px;padding:14px;font-size:16px;font-weight:700;border:2px solid var(--azul);background:var(--azul);color:#fff}
+.btn:active{background:var(--azul2)}
+.btn.sec{background:#fff;color:var(--azul)}
+.btn:disabled{background:#c9c9dc;border-color:#c9c9dc;color:#4a4a57;cursor:default}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);box-shadow:0 -4px 18px rgba(13,1,144,.1);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+main.caja{padding-bottom:130px}
+.buscar{position:sticky;top:0;background:#fff;padding:12px 0;z-index:2}
+.buscar input{width:100%;padding:13px 14px;font-size:16px;border:2px solid var(--azul);border-radius:10px}
+.volver{background:none;border:0;color:var(--azul);font-weight:700;font-size:16px;padding:14px 10px 6px 0}
+.lin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--linea)}
+.lin b{overflow-wrap:anywhere;font-size:15px;line-height:1.25}
+.lin .imp{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lin small{grid-column:1 / -1;color:var(--gris);font-size:14px}
+.lin.regalo b,.lin.regalo .imp{color:var(--verde)}
+.tot{border-top:2px solid var(--azul);margin-top:4px;padding-top:10px}
+.tot div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-variant-numeric:tabular-nums}
+.tot .gordo{font-size:21px;font-weight:700;color:var(--azul)}
+.centro{padding:48px 0;text-align:center}
+.centro p{color:var(--gris);margin:12px 0 22px}
+.centro .btn{text-decoration:none}
+</style>
+</head>
+<body>
+<header class="cab"><div class="caja">
+  <img src="assets/logo.bmp" alt="Huevos Mateos">
+  <a class="llamar" href="tel:+34927415311">Llamar</a>
+</div></header>
+
+<main class="caja">
+  <section id="v-msg" class="centro"><h1 id="msg-t">Cargando tus productos</h1><p id="msg-p">Un momento...</p><a class="btn" id="msg-b" href="tel:+34927415311" hidden>Llamar al 927 415 311</a><button class="btn" id="msg-r" type="button" hidden>Volver a intentarlo</button></section>
+
+  <section id="v-lista" hidden>
+    <div class="intro"><h1 id="cli"></h1><p id="entrega"></p></div>
+    <p class="nota" id="previo" hidden></p>
+    <div id="lista"></div>
+    <div style="padding:16px 0;border-top:1px solid var(--linea)"><button class="btn sec" type="button" id="b-anadir">Añadir otro producto</button></div>
+  </section>
+
+  <section id="v-buscar" hidden>
+    <button class="volver" type="button" data-atras>&#8592; Volver a mi lista</button>
+    <div class="buscar"><input type="search" id="q" placeholder="Buscar un producto" aria-label="Buscar un producto" autocomplete="off" enterkeyhint="search"></div>
+    <p class="sep" id="res-tit"></p>
+    <div id="res"></div>
+  </section>
+
+  <section id="v-revisar" hidden>
+    <button class="volver" type="button" data-atras>&#8592; Cambiar cantidades</button>
+    <h2 style="font-size:24px;margin:4px 0 12px">Revisa tu pedido</h2>
+    <p class="nota" id="rev-nota" hidden></p>
+    <div id="rev"></div>
+  </section>
+</main>
+
+<div class="barra" id="barra" hidden><div class="caja"><button class="btn" type="button" id="b-barra"></button></div></div>
+
+<script>
+/* ===== CONFIGURACION ===== */
+var SUPABASE_URL = 'https://pkwttturncewwdlpxrxz.supabase.co';
+var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBrd3R0dHVybmNld3dkbHB4cnh6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAxNTQ1OTEsImV4cCI6MjA5NTczMDU5MX0.aFKZbuO-0zO--SckT-FnjkGdOAV5nBWeEoLgMcV80VY';   // clave publica, la misma de la tienda
+var FUNCION = 'pedido-enlace';   // direccion de la Edge Function (lo que sale detras de /functions/v1/)
+/* ========================= */
+
+var token = new URLSearchParams(location.search).get('t') || '';
+var PROD = {}, LISTA = [], HAB = [], CANT = {}, MODO = {}, vista = 'msg', resumen = null, ocupado = false;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function num(n){ return String(Math.round(n * 100) / 100).replace('.', ','); }
+
+function llamar(accion, extra){
+  var cuerpo = Object.assign({token: token, accion: accion}, extra || {});
+  return fetch(SUPABASE_URL + '/functions/v1/' + FUNCION, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY},
+    body: JSON.stringify(cuerpo)
+  }).then(function(r){ return r.json(); });
+}
+
+/* ---------- pantallas ---------- */
+function ver(v){
+  vista = v;
+  ['msg','lista','buscar','revisar'].forEach(function(x){ $('v-' + x).hidden = (x !== v); });
+  pintarBarra();
+  window.scrollTo(0, 0);
+}
+function ir(v){ history.pushState({v: v}, ''); ver(v); }
+window.addEventListener('popstate', function(){ if(vista === 'buscar' || vista === 'revisar'){ pintarLista(); ver('lista'); } });
+document.querySelectorAll('[data-atras]').forEach(function(b){ b.addEventListener('click', function(){ if(!ocupado) history.back(); }); });
+
+function mensaje(t, p, conLlamar, conReintentar){
+  $('msg-t').textContent = t; $('msg-p').textContent = p;
+  $('msg-b').hidden = !conLlamar; $('msg-r').hidden = !conReintentar; ver('msg');
+}
+$('msg-r').addEventListener('click', function(){ location.reload(); });
+function fin(motivo){
+  if(motivo === 'usado') mensaje('Pedido recibido', 'Ya tenemos el pedido que hiciste con este enlace. Si quieres cambiar algo, llámanos.', true);
+  else if(motivo === 'en_curso') mensaje('Estamos comprobando tu pedido', 'Vuelve a abrir el enlace en un minuto. Si sigue saliendo este aviso, llámanos para confirmar que nos ha llegado.', true, true);
+  else if(motivo === 'caducado') mensaje('Este enlace ha caducado', 'Era para un día anterior. Llámanos o escríbenos y te enviamos uno nuevo.', true);
+  else if(motivo === 'no_existe') mensaje('Este enlace no es válido', 'Ábrelo otra vez desde el mensaje de WhatsApp. Si no funciona, llámanos.', true);
+  else mensaje('No hemos podido cargar la página', 'Comprueba que tienes conexión y vuelve a intentarlo.', true, true);
+}
+
+/* ---------- cantidades ---------- */
+function clave(c, m){ return c + (m === 'fraccion' ? '#F' : ''); }
+function modoDe(c){ return MODO[c] || 'caja'; }
+function paso(c){ return modoDe(c) === 'fraccion' ? PROD[c].f.min : 1; }
+function guardar(){ try{ localStorage.setItem('hm_enlace_' + token, JSON.stringify(CANT)); }catch(e){} }
+function recuperar(){
+  try{
+    for(var i = localStorage.length - 1; i >= 0; i--){ var k = localStorage.key(i); if(k.indexOf('hm_enlace_') === 0 && k !== 'hm_enlace_' + token) localStorage.removeItem(k); }
+    var d = JSON.parse(localStorage.getItem('hm_enlace_' + token) || '{}');
+    Object.keys(d).forEach(function(k){ var c = k.replace('#F', ''), f = k !== c; if(PROD[c] && d[k] > 0 && (!f || PROD[c].f)){ CANT[k] = d[k]; if(f && !d[c]) MODO[c] = 'fraccion'; } });
+  }catch(e){}
+}
+function poner(c, n){
+  var p = paso(c); n = Math.max(0, Math.min(999, Math.round(n / p) * p || 0));
+  if(n > 999) n -= p;
+  var k = clave(c, modoDe(c));
+  if(n > 0) CANT[k] = n; else delete CANT[k];
+  guardar(); refrescar(c); pintarBarra();
+}
+function refrescar(c){
+  document.querySelectorAll('.fila[data-c="' + c + '"]').forEach(function(f){
+    var caja = document.createElement('div'); caja.innerHTML = fila(c, f.dataset.u || '');
+    var nueva = caja.firstChild;
+    // se cambian solo las partes que varian, para no perder el foco ni la foto
+    f.className = nueva.className;
+    f.querySelector('input').value = nueva.querySelector('input').value;
+    f.querySelector('.uni').textContent = nueva.querySelector('.uni').textContent;
+    f.querySelector('.pre').innerHTML = nueva.querySelector('.pre').innerHTML;
+    var a = f.querySelector('.modos'), b = nueva.querySelector('.modos'); if(a && b) a.innerHTML = b.innerHTML;
+  });
+}
+function nProductos(){ var s = {}; Object.keys(CANT).forEach(function(k){ s[k.replace('#F', '')] = 1; }); return Object.keys(s).length; }
+function pintarBarra(){
+  var b = $('b-barra'), n = nProductos();
+  $('barra').hidden = (vista === 'msg');
+  if(ocupado) return;
+  if(vista === 'revisar'){ b.disabled = false; b.textContent = $('b-barra').dataset.otro ? 'Sí, enviar este pedido también' : 'Confirmar pedido'; }
+  else if(vista === 'buscar'){ b.disabled = false; b.textContent = n ? 'Volver a mi lista (' + n + (n === 1 ? ' producto)' : ' productos)') : 'Volver a mi lista'; }
+  else { b.disabled = !n; b.textContent = n ? 'Revisar pedido (' + n + (n === 1 ? ' producto)' : ' productos)') : 'Pon las cajas que necesitas'; }
+}
+
+/* ---------- lista ---------- */
+function ultima(h, p){
+  if(!h || !h.fecha) return '';
+  var f = h.fecha.split('-'), q;
+  if(h.cajas > 0) q = num(h.cajas) + (h.cajas === 1 ? ' caja' : ' cajas');
+  else if(h.uds > 0) q = num(h.uds) + ' ' + p.u.toLowerCase();
+  else return '';
+  return '<div class="ult">Última vez: <b>' + esc(q) + '</b>, ' + f[2] + '/' + f[1] + '</div>';
+}
+function fila(c, ult){
+  var p = PROD[c], m = modoDe(c), fr = m === 'fraccion', q = CANT[clave(c, m)] || 0;
+  var con = CANT[c] || CANT[c + '#F'], extra = '';
+  p.pr.forEach(function(t){ extra += '<span class="promo">PROMO ' + esc(t) + '</span>'; });
+  if(p.f) extra += '<div class="modos"><button type="button" data-m="caja" aria-pressed="' + !fr + '">Por cajas' + (CANT[c] ? ' &#10003;' : '') + '</button>' +
+    '<button type="button" data-m="fraccion" aria-pressed="' + fr + '">Suelto, de ' + esc(num(p.f.min) + ' en ' + num(p.f.min)) + (CANT[c + '#F'] ? ' &#10003;' : '') + '</button></div>';
+  return '<div class="fila' + (con ? ' con' : '') + '" data-c="' + esc(c) + '" data-u="' + esc(ult) + '">' +
+    '<div class="foto">' + (p.i ? '<img src="' + esc(p.i) + '" alt="" loading="lazy" onerror="this.remove()">' : '') + '</div>' +
+    '<div><div class="nom">' + esc(p.n) + '</div>' + (p.e ? '<div class="env">' + esc(p.e) + '</div>' : '') +
+      '<div class="pre">' + esc(fr ? p.f.p : p.p) + ' &euro; <small>/ ' + esc(p.u.toLowerCase()) + '</small></div>' + ult + '</div>' +
+    '<div class="cant"><div class="paso"><button type="button" data-d="-1" aria-label="Quitar ' + esc(p.n) + '">&minus;</button>' +
+      '<input type="text" inputmode="numeric" autocomplete="off" value="' + q + '" aria-label="Cantidad de ' + esc(p.n) + '">' +
+      '<button type="button" data-d="1" aria-label="Añadir ' + esc(p.n) + '">+</button></div>' +
+      '<div class="uni">' + (fr ? esc(p.f.u) : (q === 1 ? 'caja' : 'cajas')) + '</div></div>' +
+    (extra ? '<div class="extra">' + extra + '</div>' : '') + '</div>';
+}
+function pintarLista(){
+  var h = '', enLista = {}, viejo = false;
+  HAB.forEach(function(x){ enLista[x.codigo] = 1; });
+  var otros = LISTA.filter(function(p){ return !enLista[p.c] && (CANT[p.c] || CANT[p.c + '#F']); });
+  if(otros.length) h += '<p class="sep">Añadidos por ti</p>' + otros.map(function(p){ return fila(p.c, ''); }).join('');
+  if(otros.length && HAB.length) h += '<p class="sep">Tus productos</p>';
+  HAB.forEach(function(x){
+    if(x.antiguo && !viejo){ viejo = true; h += '<p class="sep">Hace tiempo que no lo pides</p>'; }
+    h += fila(x.codigo, ultima(x, PROD[x.codigo]));
+  });
+  $('lista').innerHTML = h || '<p class="nota">Todavía no tenemos productos habituales tuyos. Pulsa «Añadir otro producto» para empezar.</p>';
+}
+function pintarBusqueda(){
+  var t = norm($('q').value).split(/\s+/).filter(Boolean), r;
+  if(t.length){
+    r = LISTA.filter(function(p){ return t.every(function(w){ return p.s.indexOf(w) >= 0; }); });
+    $('res-tit').textContent = r.length ? r.length + (r.length === 1 ? ' producto' : ' productos') : 'No encontramos ese producto. Prueba con otra palabra o llámanos.';
+  }else{
+    r = LISTA.filter(function(p){ return p.pr.length; });
+    $('res-tit').textContent = r.length ? 'En promoción' : 'Escribe el nombre del producto';
+  }
+  $('res').innerHTML = r.slice(0, 60).map(function(p){ return fila(p.c, ''); }).join('');
+  if(r.length > 60) $('res-tit').textContent += '. Salen los 60 primeros, escribe algo más.';
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.fila button'); if(!b) return;
+  var c = b.closest('.fila').dataset.c;
+  if(b.dataset.m){ MODO[c] = b.dataset.m; refrescar(c); return; }
+  poner(c, (CANT[clave(c, modoDe(c))] || 0) + Number(b.dataset.d) * paso(c));
+});
+document.addEventListener('focusin', function(e){ if(e.target.matches('.fila input')) e.target.select(); });
+document.addEventListener('change', function(e){
+  if(!e.target.matches('.fila input')) return;
+  var c = e.target.closest('.fila').dataset.c, v = Number(e.target.value.trim().replace(',', '.'));
+  if(isNaN(v) || v < 0) v = 0;
+  if(v > 0) v = Math.ceil(v / paso(c)) * paso(c);
+  poner(c, v);
+});
+document.addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target.matches('input')) e.target.blur(); });
+$('q').addEventListener('input', pintarBusqueda);
+$('b-anadir').addEventListener('click', function(){ $('q').value = ''; pintarBusqueda(); ir('buscar'); $('q').focus(); });
+
+/* ---------- revisar y confirmar ---------- */
+function lineas(){ return Object.keys(CANT).map(function(k){ var c = k.replace('#F', ''); return {codigo: c, cajas: CANT[k], modo: k === c ? 'caja' : 'fraccion'}; }); }
+function nota(t){ $('rev-nota').textContent = t; $('rev-nota').hidden = !t; }
+function nombres(cods){ return cods.map(function(c){ return PROD[c] ? PROD[c].n : c; }).join(', '); }
+function pintarRevision(d){
+  resumen = d.resumen;
+  var r = d.resumen, ap = r.aprox ? '&asymp; ' : '', h = '';
+  r.lineas.forEach(function(l){
+    h += '<div class="lin' + (l.regalo ? ' regalo' : '') + '"><b>' + (l.regalo ? 'REGALO: ' : '') + esc(l.nombre) + '</b><span class="imp">' + (l.estimado && !l.regalo ? '&asymp; ' : '') + esc(l.subtotal) + ' &euro;</span>' +
+      '<small>' + esc(l.cantidad) + (l.regalo ? '' : ' a ' + esc(l.precio) + ' € / ' + esc(l.unidad.toLowerCase())) + (l.promo && !l.regalo ? ', en promoción' : '') + '</small></div>';
+  });
+  (d.avisos || []).forEach(function(a){ h += '<p class="nota">' + esc(a) + '</p>'; });
+  h += '<div class="tot">' + (r.dto_importe ? '<div><span>Descuento ' + esc(num(r.dto_pct)) + ' %</span><span>&minus;' + esc(r.dto_importe) + ' &euro;</span></div>' : '') +
+    '<div><span>Base</span><span>' + ap + esc(r.base) + ' &euro;</span></div>' +
+    '<div><span>IVA</span><span>' + ap + esc(r.iva) + ' &euro;</span></div>' +
+    (r.recargo ? '<div><span>Recargo de equivalencia</span><span>' + ap + esc(r.recargo) + ' &euro;</span></div>' : '') +
+    '<div class="gordo"><span>Total</span><span>' + ap + esc(r.total) + ' &euro;</span></div></div>' +
+    (r.aprox ? '<p class="env">&asymp; Importe aproximado: hay productos que se cobran por su peso exacto al preparar el pedido.</p>' : '') +
+    (d.entrega ? '<p>Entrega prevista: <b>' + esc(d.entrega) + '</b></p>' : '');
+  $('rev').innerHTML = h;
+}
+function ocupar(t){ ocupado = !!t; if(t){ $('b-barra').disabled = true; $('b-barra').textContent = t; } else pintarBarra(); }
+
+$('b-barra').addEventListener('click', function(){
+  if(ocupado) return;
+  if(vista === 'buscar'){ history.back(); return; }
+  if(vista === 'revisar'){ confirmar(); return; }
+  delete $('b-barra').dataset.otro; nota('');
+  ocupar('Calculando...');
+  llamar('calcular', {lineas: lineas()}).then(function(d){
+    ocupar('');
+    if(!d.ok && d.motivo === 'vacio'){ alert('Estos productos ya no están disponibles: ' + nombres(d.noDisponibles || [])); return; }
+    if(!d.ok){ if(d.motivo === 'error') throw 0; fin(d.motivo); return; }
+    pintarRevision(d);
+    if(d.noDisponibles.length) nota('No disponibles ahora, no van en el pedido: ' + nombres(d.noDisponibles));
+    ir('revisar');
+  }).catch(function(){ ocupar(''); alert('No hay conexión. Vuelve a intentarlo.'); });
+});
+function confirmar(){
+  var otro = !!$('b-barra').dataset.otro;
+  ocupar('Enviando pedido...');
+  llamar('confirmar', {lineas: lineas(), total_visto: resumen.total, otro: otro}).then(function(d){
+    ocupar('');
+    if(d.ok){
+      try{ localStorage.removeItem('hm_enlace_' + token); }catch(e){}
+      CANT = {};
+      mensaje('Pedido confirmado', 'Gracias. ' + (d.entrega ? 'Entrega prevista: ' + d.entrega + '. ' : '') + 'Total ' + (d.resumen.aprox ? 'aproximado ' : '') + d.resumen.total + ' €. ' + (d.email ? 'Te hemos enviado el resumen por email.' : ''), false);
+      return;
+    }
+    if(d.motivo === 'cambio_precio'){ pintarRevision(d); nota('Ha cambiado algún precio mientras hacías el pedido. Revisa el total y confirma otra vez.'); window.scrollTo(0, 0); return; }
+    if(d.motivo === 'ya_pedido'){ $('b-barra').dataset.otro = '1'; nota('Hoy ya nos habéis hecho un pedido a las ' + d.previo + '. Si este es otro distinto, confírmalo abajo.'); pintarBarra(); window.scrollTo(0, 0); return; }
+    if(d.motivo === 'error'){ nota('No se ha podido guardar el pedido. Vuelve a intentarlo o llámanos al 927 415 311.'); window.scrollTo(0, 0); return; }
+    fin(d.motivo);
+  }).catch(function(){
+    ocupar(''); nota('Se ha cortado la conexión y no sabemos si el pedido ha llegado. Pulsa otra vez Confirmar: si ya lo tenemos, te lo diremos y no se repetirá.'); window.scrollTo(0, 0);
+  });
+}
+
+/* ---------- inicio ---------- */
+if(!token) fin('no_existe');
+else llamar('datos').then(function(d){
+  if(!d.ok){ fin(d.motivo); return; }
+  d.productos.forEach(function(p){ p.s = norm(p.n + ' ' + p.c + ' ' + p.m + ' ' + p.e); PROD[p.c] = p; LISTA.push(p); });
+  HAB = d.habituales.filter(function(x){ return PROD[x.codigo]; });
+  recuperar();
+  $('cli').textContent = d.cliente;
+  $('entrega').innerHTML = 'Pon las cajas que necesitas.' + (d.entrega ? ' Entrega prevista: <b>' + esc(d.entrega) + '</b>.' : '') + ' Precios sin IVA.';
+  if(d.previo){ $('previo').textContent = 'Hoy ya nos habéis hecho un pedido a las ' + d.previo + '.'; $('previo').hidden = false; }
+  pintarLista(); ver('lista');
+}).catch(function(){ fin('error'); });
+</script>
+</body>
+</html>
