@@ -686,7 +686,7 @@ function pintarRutas(){
 // Todo se guarda en Supabase, asi que se ve igual en todos los moviles y ordenadores.
 // Con pedido, rellamar, cerrado y enviado se borran solos cada dia a las 03:00; la baja se queda.
 var WEB_PEDIDO = 'https://huevosmateos.es/pedir.html?t=';
-var ESTADOS = [['pedido','Con pedido'],['rellamar','Pendiente de rellamar'],['cerrado','Cerrado'],['baja','Baja definitiva']];
+var ESTADOS = [['pedido','Con pedido'],['rellamar','Pte. rellamar'],['cerrado','Cerrado'],['baja','Baja definitiva']];
 var EST = {}, _filtroEst = '', _estSec = 0, _guardando = 0;
 function msgPedido(nombre, enlace){
   return 'Hola, '+nombre+'. Ya puedes hacer tu pedido de Huevos Mateos. Abre este enlace, pon las cajas que necesitas y confirma:\n'+
@@ -781,7 +781,10 @@ async function enviarWhatsApp(cod, ruta){
   var c = clienteDe(cod), e = EST[cod] || {};
   if(!c) return;
   if(!e.tel || e.permiso !== true){ abrirDlgWsp(cod, ruta); return; }
-  if(e.enviado && !confirm('A '+nombreCli(c)+' ya se le ha enviado hoy a las '+hora(e.enviado)+'.\n¿Enviarlo otra vez?')) return;
+  var aviso = e.pedido ? ' ya ha hecho hoy un pedido por la web a las '+hora(e.pedido)+'.\n¿Enviarle el enlace para que haga otro?'
+    : (estadoDe(cod) === 'pedido' ? ' está marcado con pedido.\n¿Enviarle el enlace?'
+    : (e.enviado ? ' ya se le ha enviado hoy a las '+hora(e.enviado)+'.\n¿Enviarlo otra vez?' : ''));
+  if(aviso && !confirm(nombreCli(c)+':'+aviso)) return;
   document.querySelectorAll('.b-wsp[data-cod="'+cod+'"]').forEach(function(b){ b.disabled = true; b.textContent = 'Abriendo...'; });
   var r = await sb.rpc('whatsapp_enlace', { p_cliente: cod, p_ruta: ruta });
   if(r.error || !r.data){
@@ -834,11 +837,10 @@ async function dlgGuardar(cod, ruta, permiso, despues){
 function controlesCli(cod, ruta, est){
   var e = EST[cod] || {}, w = '', env = '';
   if(est === 'baja') w = '';
-  else if(e.pedido) w = '<b>Pedido web</b><br>a las '+hora(e.pedido);
-  else if(est === 'pedido') w = '';
   else if(e.permiso === false) w = 'No quiere mensajes<br><button type="button" class="b-tel" data-cod="'+esc(cod)+'" data-ruta="'+ruta+'">cambiar</button>';
   else w = '<button type="button" class="b-wsp" data-cod="'+esc(cod)+'" data-ruta="'+ruta+'">WhatsApp</button>'+
-    (e.tel ? '<button type="button" class="b-tel" data-cod="'+esc(cod)+'" data-ruta="'+ruta+'" title="Cambiar el teléfono">'+telBonito(e.tel)+'</button>' : '<small>sin teléfono elegido</small>');
+    (e.tel ? '<button type="button" class="b-tel" data-cod="'+esc(cod)+'" data-ruta="'+ruta+'" title="Cambiar el teléfono">'+telBonito(e.tel)+'</button>' : '<small>sin teléfono elegido</small>')+
+    (e.pedido ? '<div><b>Pedido web '+hora(e.pedido)+'</b></div>' : '');
   if(est !== 'baja') env = '<label><input type="checkbox" data-cod="'+esc(cod)+'"'+(e.enviado?' checked':'')+'>Enviado</label>'+
     (e.enviado ? '<small>'+hora(e.enviado)+(e.abierto ? ', abierto' : '')+'</small>' : '');
   return '<div class="ctl wsp">'+w+'</div><div class="ctl env">'+env+'</div>'+
