@@ -115,10 +115,46 @@ mark{background:#fff1c2;color:inherit;padding:0 1px;border-radius:2px}
 .ruta-tit{margin:16px 0 6px;font-size:15px;font-weight:700;color:var(--azul);border-bottom:2px solid var(--yema);padding-bottom:4px}
 .ruta-tit small{color:var(--gris);font-weight:500}
 .ruta-lista{border:1px solid var(--linea);border-radius:10px;overflow:hidden}
-.ruta-cli{display:grid;grid-template-columns:38px 56px 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--linea);background:#fff;cursor:pointer}
+.ruta-cli{display:grid;grid-template-columns:34px 46px minmax(0,1fr) 66px 126px 104px 176px;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--linea);background:#fff;cursor:pointer}
 .ruta-cli:last-child{border-bottom:none}
 .ruta-cli:hover{background:#eef0ff}
-.ruta-cli.ultimo{background:#fff8e1;box-shadow:inset 4px 0 0 var(--yema)}
+.ruta-cli.ultimo{box-shadow:inset 5px 0 0 var(--azul)}
+/* Color de toda la linea segun el estado del cliente */
+.ruta-cli.e-pedido,.ruta-cli.e-pedido:hover{background:#c5eed1}
+.ruta-cli.e-rellamar,.ruta-cli.e-rellamar:hover{background:#ffef9e}
+.ruta-cli.e-cerrado,.ruta-cli.e-cerrado:hover{background:#ffcf9e}
+.ruta-cli.e-baja,.ruta-cli.e-baja:hover{background:#f5b3ae}
+.ruta-cli[class*="e-"] .ord,.ruta-cli[class*="e-"] .res-fis,.ruta-cli[class*="e-"] .ult,.ruta-cli[class*="e-"] .ult.viejo b,.ruta-cli[class*="e-"] .wsp small,.ruta-cli[class*="e-"] .env small{color:#33333d}
+.ctl{cursor:default}
+.wsp{text-align:center;font-size:12.5px;line-height:1.3}
+.wsp .b-wsp{display:block;width:100%;background:#1a7a4a;color:#fff;border:0;border-radius:8px;padding:9px 6px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.wsp .b-wsp:hover{background:#14613a}
+.wsp .b-wsp:disabled{opacity:.6}
+.wsp .b-tel{background:none;border:0;padding:3px 4px;font-family:inherit;font-size:12.5px;color:var(--azul);text-decoration:underline;cursor:pointer}
+.env label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;cursor:pointer}
+.env input{width:20px;height:20px;accent-color:#1a7a4a;cursor:pointer;margin:0}
+.env small{display:block;color:var(--gris);font-size:12px;line-height:1.3;padding-left:26px}
+.est select{width:100%;padding:9px 8px;border:1px solid #8a8a9c;border-radius:8px;background:#fff;color:var(--txt);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.est-filtros{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 2px}
+.est-filtros button{border:1px solid #c9c9dc;background:#fff;border-radius:8px;padding:7px 12px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--txt);cursor:pointer}
+.est-filtros button.f-pedido{background:#c5eed1}.est-filtros button.f-rellamar{background:#ffef9e}.est-filtros button.f-cerrado{background:#ffcf9e}.est-filtros button.f-baja{background:#f5b3ae}
+.est-filtros button.on{border-color:var(--azul);box-shadow:0 0 0 2px var(--azul)}
+.aviso-est{background:#fdecea;color:var(--err);border-radius:8px;padding:9px 12px;font-size:13.5px;margin:10px 0 0}
+/* Ventana para elegir el telefono de WhatsApp */
+#dlg-wsp{border:0;border-radius:14px;padding:22px;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;color:var(--txt);box-shadow:0 12px 50px rgba(0,0,0,.3)}
+#dlg-wsp::backdrop{background:rgba(0,0,0,.55)}
+#dlg-wsp h3{color:var(--azul);font-size:21px;margin:0 0 4px}
+#dlg-wsp p{margin:0 0 12px;font-size:14px;color:var(--gris)}
+#dlg-wsp .op{display:flex;align-items:center;gap:10px;border:1px solid var(--linea);border-radius:8px;padding:10px 12px;margin-bottom:7px;font-weight:700;cursor:pointer}
+#dlg-wsp .op small{font-weight:500;color:var(--gris)}
+#dlg-wsp .op input[type=radio]{width:19px;height:19px;accent-color:var(--azul);margin:0}
+#dlg-wsp .op input[type=tel]{flex:1;min-width:0;border:1px solid #c9c9dc;border-radius:6px;padding:8px;font-family:inherit;font-size:16px}
+#dlg-wsp .err{color:var(--err);font-weight:700;font-size:14px;min-height:20px;margin:6px 0}
+#dlg-wsp .bts{display:flex;flex-direction:column;gap:8px}
+#dlg-wsp .bts button{width:100%}
+#dlg-wsp .b-no{background:#fff;border:1px solid #c9c9dc;color:var(--err);border-radius:8px;padding:11px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#dlg-wsp .b-cerrar{background:none;border:0;color:var(--gris);padding:8px;font-family:inherit;font-size:14px;cursor:pointer}
+@media(max-width:900px) and (min-width:601px){.ruta-cli{grid-template-columns:28px 44px minmax(0,1fr) 62px 112px 96px 150px;gap:8px;padding:10px}}
 .ruta-cli.nodisp{cursor:default;opacity:.55}
 .ruta-cli .ord{font-size:12px;color:var(--gris);text-align:right}
 .ruta-cli .ult{font-size:12.5px;color:var(--gris);text-align:right;white-space:nowrap;line-height:1.35}
@@ -128,7 +164,13 @@ mark{background:#fff1c2;color:inherit;padding:0 1px;border-radius:2px}
   .rutas-chips{grid-template-columns:1fr 1fr}
   .chip-ruta{font-size:12.5px;padding:7px 8px}
   .chip-ruta .n{display:none}
-  .ruta-cli{grid-template-columns:28px 1fr auto;gap:8px;padding:9px 10px}
+  .ruta-cli{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.25fr);gap:8px;padding:11px 10px;align-items:start}
+  .ruta-cli .ord{display:none}
+  .ruta-cli .nom{grid-column:1 / 3}
+  .ruta-cli .ult{grid-column:3}
+  .env label{font-size:13px;padding-top:9px}
+  .env small{padding-left:0}
+  .est select{font-size:13.5px;padding:9px 4px}
   .ruta-cli .res-cod{display:none}
 }
 #vista-cargando{text-align:center;color:var(--gris);padding-top:60px}
@@ -226,6 +268,8 @@ mark{background:#fff1c2;color:inherit;padding:0 1px;border-radius:2px}
           <span class="lupa">&#128269;</span>
           <input type="search" id="q-ruta" placeholder="Filtrar los clientes de las rutas elegidas..." autocomplete="off">
         </div>
+        <div class="est-filtros" id="est-filtros"></div>
+        <p class="aviso-est" id="aviso-est" style="display:none"></p>
         <p class="info-busq" id="info-ruta"></p>
         <div id="lista-ruta"></div>
       </div>
@@ -235,6 +279,8 @@ mark{background:#fff1c2;color:inherit;padding:0 1px;border-radius:2px}
     <div class="tarjeta" id="ficha"></div>
   </section>
 </main>
+
+<dialog id="dlg-wsp"></dialog>
 
 <div class="pie">© 2026 · Huevos Mateos, S.L. · Panel interno</div>
 
@@ -351,7 +397,7 @@ async function loginAdmin(){
 }
 async function cerrarSesion(){
   try{ sessionStorage.removeItem('hm_admin_cliente'); sessionStorage.removeItem('hm_admin_modo'); sessionStorage.removeItem('hm_admin_rutas'); sessionStorage.removeItem('hm_admin_ult_ruta'); }catch(e){}
-  _modo = 'buscar'; _rutasSel = []; _ultCliRuta = null;
+  _modo = 'buscar'; _rutasSel = []; _ultCliRuta = null; EST = {}; _filtroEst = '';
   document.getElementById('bloque-ruta').style.display = 'none';
   document.getElementById('tab-buscar').classList.add('activo');
   document.getElementById('tab-ruta').classList.remove('activo');
@@ -603,6 +649,7 @@ function toggleRuta(cod){
   var i = _rutasSel.indexOf(cod);
   if(i>=0) _rutasSel.splice(i,1); else _rutasSel.push(cod);
   _rutasSel.sort(function(a,b){ return a-b; });
+  _filtroEst = '';
   guardarEstadoRuta();
   pintarRutas();
 }
@@ -632,6 +679,182 @@ function pintarRutas(){
       '<button type="button" onclick="abrirRutas(true)">Cambiar rutas</button></div>';
   }
   pintarListaRuta();
+  cargarEstados();
+}
+
+// ---------------- estado de la visita y WhatsApp ----------------
+// Todo se guarda en Supabase, asi que se ve igual en todos los moviles y ordenadores.
+// Con pedido, rellamar, cerrado y enviado se borran solos cada dia a las 03:00; la baja se queda.
+var WEB_PEDIDO = 'https://huevosmateos.es/pedir.html?t=';
+var ESTADOS = [['pedido','Con pedido'],['rellamar','Pendiente de rellamar'],['cerrado','Cerrado'],['baja','Baja definitiva']];
+var EST = {}, _filtroEst = '', _estSec = 0, _guardando = 0;
+function msgPedido(nombre, enlace){
+  return 'Hola, '+nombre+'. Ya puedes hacer tu pedido de Huevos Mateos. Abre este enlace, pon las cajas que necesitas y confirma:\n'+
+    enlace+'\n\nVale hasta las 3 de la madrugada. Si no quieres recibir estos mensajes, contesta BAJA.';
+}
+function msgPermiso(nombre){
+  return 'Hola, '+nombre+'. Somos Huevos Mateos. Queremos enviarte por aquí un enlace con tus productos de siempre para que hagas el pedido más rápido. ¿Te parece bien? Contesta SÍ o NO.';
+}
+function clienteDe(cod){ return CLIENTES.find(function(x){ return x.codigo === cod; }); }
+function nombreCli(c){ return c.nombre_comercial || c.nombre || c.codigo; }
+function hora(iso){ if(!iso) return ''; var d = new Date(iso); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+// Estado que manda: la baja; si no, lo ultimo que haya pasado (lo marcado a mano o el pedido de la web)
+function estadoDe(cod){
+  var e = EST[cod]; if(!e) return '';
+  if(e.estado === 'baja') return 'baja';
+  if(e.pedido && (!e.estado || new Date(e.pedido) > new Date(e.estado_en))) return 'pedido';
+  return e.estado || '';
+}
+async function cargarEstados(){
+  if(!_rutasSel.length || _guardando) return;
+  var vistos = {};
+  CLI_RUTA.forEach(function(x){ if(_rutasSel.indexOf(x.codigo_ruta) >= 0) vistos[x.codigo_cliente] = 1; });
+  var sec = ++_estSec;
+  var r = await sb.rpc('ruta_estado', { p_clientes: Object.keys(vistos) });
+  if(sec !== _estSec || _guardando) return;      // ha llegado tarde: ya hay otra consulta o un cambio en marcha
+  var av = document.getElementById('aviso-est');
+  if(r.error){
+    av.textContent = 'No se han podido leer los estados y los WhatsApp: '+r.error.message;
+    av.style.display = 'block';
+    return;
+  }
+  av.style.display = 'none';
+  EST = {};
+  (r.data || []).forEach(function(e){ EST[e.c] = e; });
+  if(document.activeElement && document.activeElement.matches('.est select')) return;   // no cerrar un desplegable abierto
+  pintarListaRuta();
+}
+// Guarda un cambio: se ve al momento y, si falla, se deja como estaba
+async function guardarCambio(cod, cambios, funcion, datos){
+  var antes = EST[cod];
+  EST[cod] = Object.assign({ c: cod }, antes || {}, cambios);
+  _guardando++; _estSec++;
+  pintarListaRuta();
+  var r = await sb.rpc(funcion, datos);
+  _guardando--;
+  if(r.error){
+    EST[cod] = antes;
+    pintarListaRuta();
+    alert('No se ha podido guardar: '+r.error.message);
+    return false;
+  }
+  return true;
+}
+function cambiarEstado(cod, v){
+  if(v === 'baja' && !confirm('¿Marcar a '+nombreCli(clienteDe(cod))+' como BAJA DEFINITIVA?\n\nSe queda en rojo hasta que lo cambies y no se le envían WhatsApp. En el ERP no cambia nada.')){ pintarListaRuta(); return; }
+  guardarCambio(cod, { estado: v || null, estado_en: new Date().toISOString() }, 'visita_estado', { p_cliente: cod, p_estado: v || null });
+}
+function cambiarEnviado(cod, si){
+  guardarCambio(cod, { enviado: si ? new Date().toISOString() : null }, 'visita_enviado', { p_cliente: cod, p_si: si });
+}
+function filtrarEstado(v){ _filtroEst = (_filtroEst === v ? '' : v); pintarListaRuta(); }
+
+// Telefonos de 9 cifras que hay en la ficha del cliente (los moviles primero)
+function telefonosCli(c){
+  var out = [];
+  [c.telefono, c.telefono2, c.telefono3].forEach(function(t){
+    (String(t || '').replace(/(\d)[ .\-\/]+(?=\d)/g, '$1').match(/\d+/g) || []).forEach(function(g){
+      while(g){
+        if(g.indexOf('0034') === 0) g = g.slice(4); else if(g.indexOf('34') === 0 && g.length >= 11) g = g.slice(2);
+        if(g.length < 9 || !/^[6-9]/.test(g)) break;
+        if(out.indexOf(g.slice(0,9)) < 0) out.push(g.slice(0,9));
+        g = g.slice(9);
+      }
+    });
+  });
+  return out.filter(function(t){ return /^[67]/.test(t); }).concat(out.filter(function(t){ return !/^[67]/.test(t); }));
+}
+function telBonito(t){ return t.slice(0,3)+' '+t.slice(3,6)+' '+t.slice(6); }
+// En el movil abre la app de WhatsApp; en el PC, WhatsApp Web
+function abrirWhatsApp(tel, texto){
+  var q = 'phone=34'+tel+'&text='+encodeURIComponent(texto);
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){ location.href = 'whatsapp://send?'+q; return; }
+  var url = 'https://web.whatsapp.com/send?'+q;
+  var w = window.open(url, 'hm_whatsapp');
+  if(!w){
+    var d = document.getElementById('dlg-wsp');
+    d.innerHTML = '<h3>El navegador ha bloqueado la ventana</h3><p>Pulsa aquí para abrir el mensaje.</p><div class="bts"><a class="btn-pri" style="text-align:center" target="_blank" rel="noopener" href="'+esc(url)+'" onclick="cerrarDlgWsp()">Abrir WhatsApp</a><button type="button" class="b-cerrar" onclick="cerrarDlgWsp()">Cerrar</button></div>';
+    d.showModal();
+  }
+}
+async function enviarWhatsApp(cod, ruta){
+  var c = clienteDe(cod), e = EST[cod] || {};
+  if(!c) return;
+  if(!e.tel || e.permiso !== true){ abrirDlgWsp(cod, ruta); return; }
+  if(e.enviado && !confirm('A '+nombreCli(c)+' ya se le ha enviado hoy a las '+hora(e.enviado)+'.\n¿Enviarlo otra vez?')) return;
+  document.querySelectorAll('.b-wsp[data-cod="'+cod+'"]').forEach(function(b){ b.disabled = true; b.textContent = 'Abriendo...'; });
+  var r = await sb.rpc('whatsapp_enlace', { p_cliente: cod, p_ruta: ruta });
+  if(r.error || !r.data){
+    pintarListaRuta();
+    alert('No se ha podido crear el enlace: '+(r.error ? r.error.message : 'sin respuesta'));
+    cargarEstados();
+    return;
+  }
+  EST[cod] = Object.assign({}, EST[cod], { enviado: new Date().toISOString() });
+  _estSec++;
+  pintarListaRuta();
+  abrirWhatsApp(e.tel, msgPedido(nombreCli(c), WEB_PEDIDO + r.data));
+}
+function cerrarDlgWsp(){ var d = document.getElementById('dlg-wsp'); if(d.open) d.close(); }
+function abrirDlgWsp(cod, ruta){
+  var c = clienteDe(cod), e = EST[cod] || {}, tels = telefonosCli(c), d = document.getElementById('dlg-wsp');
+  var sel = e.tel || (tels.length && /^[67]/.test(tels[0]) ? tels[0] : '');
+  if(e.tel && tels.indexOf(e.tel) < 0) tels.unshift(e.tel);
+  d.innerHTML = '<h3>'+esc(nombreCli(c))+'</h3><p>¿A qué teléfono se le envía el WhatsApp?</p>'+
+    tels.map(function(t){
+      return '<label class="op"><input type="radio" name="wtel" value="'+t+'"'+(t===sel?' checked':'')+'>'+telBonito(t)+(/^[67]/.test(t)?'':' <small>fijo</small>')+'</label>';
+    }).join('')+
+    '<label class="op"><input type="radio" name="wtel" value="otro"'+(sel?'':' checked')+'>Otro <input type="tel" id="wtel-otro" placeholder="600 000 000" aria-label="Otro teléfono" onfocus="this.closest(\'.op\').querySelector(\'input\').checked=true"></label>'+
+    '<div class="err" id="wtel-err" role="alert"></div>'+
+    '<div class="bts">'+
+      '<button type="button" class="btn-pri" onclick="dlgGuardar(\''+cod+'\','+ruta+',true,\'enviar\')">Acepta mensajes: guardar y enviar pedido</button>'+
+      '<button type="button" class="btn-sec" onclick="dlgGuardar(\''+cod+'\','+ruta+',null,\'permiso\')">Preguntarle antes si quiere</button>'+
+      '<button type="button" class="b-no" onclick="dlgGuardar(\''+cod+'\','+ruta+',false,\'\')">No quiere mensajes</button>'+
+      '<button type="button" class="b-cerrar" onclick="cerrarDlgWsp()">Cancelar</button>'+
+    '</div>';
+  d.showModal();
+}
+async function dlgGuardar(cod, ruta, permiso, despues){
+  var m = document.querySelector('#dlg-wsp input[name=wtel]:checked'), t = m ? m.value : '';
+  if(t === 'otro'){
+    t = soloCifras(document.getElementById('wtel-otro').value).replace(/^(0034|34)(?=\d{9}$)/, '');
+  }
+  if(!/^[6-9]\d{8}$/.test(t)){
+    if(permiso === false) t = null;
+    else { document.getElementById('wtel-err').textContent = 'Escribe un teléfono de 9 cifras.'; return; }
+  }
+  document.querySelectorAll('#dlg-wsp button').forEach(function(b){ b.disabled = true; });
+  var ok = await guardarCambio(cod, { tel: t, permiso: permiso }, 'whatsapp_guardar', { p_cliente: cod, p_telefono: t, p_permiso: permiso });
+  cerrarDlgWsp();
+  if(!ok) return;
+  if(despues === 'enviar') enviarWhatsApp(cod, ruta);
+  else if(despues === 'permiso') abrirWhatsApp(t, msgPermiso(nombreCli(clienteDe(cod))));
+}
+// Las tres columnas de la derecha: WhatsApp, Enviado y estado
+function controlesCli(cod, ruta, est){
+  var e = EST[cod] || {}, w = '', env = '';
+  if(est === 'baja') w = '';
+  else if(e.pedido) w = '<b>Pedido web</b><br>a las '+hora(e.pedido);
+  else if(est === 'pedido') w = '';
+  else if(e.permiso === false) w = 'No quiere mensajes<br><button type="button" class="b-tel" data-cod="'+esc(cod)+'" data-ruta="'+ruta+'">cambiar</button>';
+  else w = '<button type="button" class="b-wsp" data-cod="'+esc(cod)+'" data-ruta="'+ruta+'">WhatsApp</button>'+
+    (e.tel ? '<button type="button" class="b-tel" data-cod="'+esc(cod)+'" data-ruta="'+ruta+'" title="Cambiar el teléfono">'+telBonito(e.tel)+'</button>' : '<small>sin teléfono elegido</small>');
+  if(est !== 'baja') env = '<label><input type="checkbox" data-cod="'+esc(cod)+'"'+(e.enviado?' checked':'')+'>Enviado</label>'+
+    (e.enviado ? '<small>'+hora(e.enviado)+(e.abierto ? ', abierto' : '')+'</small>' : '');
+  return '<div class="ctl wsp">'+w+'</div><div class="ctl env">'+env+'</div>'+
+    '<div class="ctl est"><select data-cod="'+esc(cod)+'" aria-label="Estado"><option value="">Sin marcar</option>'+
+      ESTADOS.map(function(x){ return '<option value="'+x[0]+'"'+(x[0]===est?' selected':'')+'>'+x[1]+'</option>'; }).join('')+'</select></div>';
+}
+function pintarFiltros(){
+  var n = { pedido:0, rellamar:0, cerrado:0, baja:0, nada:0 }, vistos = {}, tot = 0;
+  CLI_RUTA.forEach(function(x){
+    if(_rutasSel.indexOf(x.codigo_ruta) < 0 || vistos[x.codigo_cliente]) return;
+    vistos[x.codigo_cliente] = 1; tot++; n[estadoDe(x.codigo_cliente) || 'nada']++;
+  });
+  document.getElementById('est-filtros').innerHTML =
+    [['','Todos',tot],['pedido','Con pedido',n.pedido],['rellamar','Rellamar',n.rellamar],['cerrado','Cerrado',n.cerrado],['nada','Sin marcar',n.nada],['baja','Baja',n.baja]].map(function(f){
+      return '<button type="button" class="f-'+f[0]+(f[0]===_filtroEst?' on':'')+'" aria-pressed="'+(f[0]===_filtroEst)+'" onclick="filtrarEstado(\''+f[0]+'\')">'+f[1]+' '+f[2]+'</button>';
+    }).join('');
 }
 function pintarListaRuta(){
   var cuerpo = document.getElementById('ruta-cuerpo');
@@ -641,13 +864,17 @@ function pintarListaRuta(){
   var tokens = norm(q).split(' ').filter(Boolean);
   var porCod = {}; CLIENTES.forEach(function(c){ porCod[c.codigo] = c; });
   var html = '', total = 0;
+  pintarFiltros();
   _rutasSel.forEach(function(rc){
     var filas = CLI_RUTA.filter(function(x){ return x.codigo_ruta === rc; });
     // por OrdenRutaNuevo ascendente (el 0 es el primero); a igual orden, por codigo
     filas.sort(function(a,b){
       var oa = Number(a.orden)||0, ob = Number(b.orden)||0;
+      var ba = estadoDe(a.codigo_cliente)==='baja' ? 1 : 0, bb = estadoDe(b.codigo_cliente)==='baja' ? 1 : 0;   // las bajas, al final
+      if(ba!==bb) return ba-bb;
       return oa!==ob ? oa-ob : String(a.codigo_cliente).localeCompare(String(b.codigo_cliente));
     });
+    if(_filtroEst) filas = filas.filter(function(x){ return (estadoDe(x.codigo_cliente) || 'nada') === _filtroEst; });
     if(tokens.length){
       filas = filas.filter(function(x){
         var c = porCod[x.codigo_cliente]; var s = c ? c._s : norm(x.codigo_cliente);
@@ -657,7 +884,7 @@ function pintarListaRuta(){
     }
     total += filas.length;
     html += '<div class="ruta-tit">'+esc(nombreRuta(rc))+' <small>('+filas.length+' cliente'+(filas.length===1?'':'s')+')</small></div>';
-    if(!filas.length){ html += '<div class="vacio">Sin clientes'+(tokens.length?' que coincidan':'')+'.</div>'; return; }
+    if(!filas.length){ html += '<div class="vacio">Sin clientes'+((tokens.length || _filtroEst)?' que coincidan':'')+'.</div>'; return; }
     html += '<div class="ruta-lista">'+filas.map(function(x){
       var c = porCod[x.codigo_cliente];
       var principal = c ? (c.nombre_comercial || c.nombre || '(sin nombre)') : '(cliente no disponible en la web)';
@@ -666,13 +893,15 @@ function pintarListaRuta(){
       var ult = x.fecha_ult_albaran
         ? '<div class="ult'+(dias!==null && dias>30 ? ' viejo' : '')+'">Últ. alb.<br><b>'+esc(fechaCorta(x.fecha_ult_albaran))+'</b></div>'
         : '<div class="ult">Sin<br>albaranes</div>';
-      return '<div class="ruta-cli'+(c?'':' nodisp')+(x.codigo_cliente===_ultCliRuta?' ultimo':'')+'" data-cod="'+esc(x.codigo_cliente)+'">'+
+      var est = estadoDe(x.codigo_cliente);
+      return '<div class="ruta-cli'+(est?' e-'+est:'')+(c?'':' nodisp')+(x.codigo_cliente===_ultCliRuta?' ultimo':'')+'" data-cod="'+esc(x.codigo_cliente)+'">'+
         '<span class="ord">'+esc(x.orden!=null ? x.orden : 0)+'</span>'+
         '<span class="res-cod">'+esc(x.codigo_cliente)+'</span>'+
-        '<div><div class="res-nom"><span class="cod-m">'+esc(x.codigo_cliente)+' </span>'+resaltar(principal, tokens)+'</div>'+
+        '<div class="nom"><div class="res-nom"><span class="cod-m">'+esc(x.codigo_cliente)+' </span>'+resaltar(principal, tokens)+'</div>'+
           (fiscal ? '<div class="res-fis">'+resaltar(fiscal, tokens)+'</div>' : '')+
           (c && c.poblacion ? '<div class="res-fis">'+resaltar(c.poblacion, tokens)+'</div>' : '')+'</div>'+
         ult+
+        (c ? controlesCli(x.codigo_cliente, rc, est) : '<span></span><span></span><span></span>')+
       '</div>';
     }).join('')+'</div>';
   });
@@ -698,10 +927,24 @@ function abrirDesdeRuta(cod){
 
 // ---------------- eventos ----------------
 document.getElementById('lista-ruta').addEventListener('click', function(e){
+  var b = e.target.closest('.b-wsp, .b-tel');
+  if(b){
+    if(b.classList.contains('b-wsp')) enviarWhatsApp(b.dataset.cod, Number(b.dataset.ruta)); else abrirDlgWsp(b.dataset.cod, Number(b.dataset.ruta));
+    return;
+  }
+  if(e.target.closest('.ctl')) return;            // los controles no abren la ficha
   var el = e.target.closest('.ruta-cli'); if(!el) return;
   abrirDesdeRuta(el.getAttribute('data-cod'));
 });
+document.getElementById('lista-ruta').addEventListener('change', function(e){
+  if(e.target.matches('.est select')) cambiarEstado(e.target.dataset.cod, e.target.value);
+  else if(e.target.matches('.env input')) cambiarEnviado(e.target.dataset.cod, e.target.checked);
+});
 document.getElementById('q-ruta').addEventListener('input', pintarListaRuta);
+// Los estados se vuelven a leer cada minuto y al volver a esta pantalla (por ejemplo, desde WhatsApp)
+function rutaALaVista(){ return !document.hidden && document.getElementById('ruta-cuerpo').offsetParent !== null; }
+setInterval(function(){ if(rutaALaVista()) cargarEstados(); }, 60000);
+document.addEventListener('visibilitychange', function(){ if(rutaALaVista()) cargarEstados(); });
 document.getElementById('adm-email').addEventListener('keydown', function(e){
   if(e.key==='Enter'){ e.preventDefault(); document.getElementById('adm-pass').focus(); }
 });
